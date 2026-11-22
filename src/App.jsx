@@ -62,6 +62,9 @@ import LiveDSA from "./components/Page/LiveDSA/LiveDSA";
 
 import SessionExpiredModal from './components/SessionExpiredModal';
 
+
+import ReviewsPage from "./components/ReviewsPage";
+
 // ✅ Admin Route — sirf tumhara email personally
 const AdminRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -163,7 +166,7 @@ function App() {
 
   
 </Route>
-
+        <Route path="/reviews" element={<ReviewsPage />} />
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

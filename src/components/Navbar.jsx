@@ -18,6 +18,7 @@ const navLinks = [
     path: "/tcs-prep",
     highlight: true,
   },
+   { label: "Reviews", path: "/reviews" },
 ];
 
 const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb83otN1SWsvTKibxi1d";
