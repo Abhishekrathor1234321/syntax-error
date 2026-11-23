@@ -54,12 +54,12 @@ const REVIEWS = [
 
 // 3) SCREENSHOTS
 const SCREENSHOTS = [
-  S("Student Name", "Title", ""),
-  S("Student Name", "Title", ""),
-  S("Student Name", "Title", ""),
-  S("Student Name", "Title", ""),
-  S("Student Name", "Title", ""),
-  S("Student Name", "Title", ""),
+  S("", "DSA Bootcamp", "/reviews/ss1.jpeg"),
+  S("Yashika", "Cracked TCS", "/reviews/ss2.jpeg"),
+  S("", "Got a Interview", "/reviews/ss3.jpeg"),
+  S("", "Got a Job", "/reviews/ss4.jpeg"),
+  S("Vamsi", "DSA Bootcamp", "/reviews/ss5.jpeg"),
+  S("", "Cracked TCS", "/reviews/ss6.jpeg"),
   S("Student Name", "Title", ""),
   S("Student Name", "Title", ""),
   S("Student Name", "Title", ""),
