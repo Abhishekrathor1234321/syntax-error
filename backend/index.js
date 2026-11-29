@@ -19,6 +19,8 @@ const AdminRouter = require('./Routes/AdminRouter');
 const OtpRouter = require('./Routes/OtpRouter'); // ← upar le aao
 const OfferRouter = require('./Routes/OfferRouter');  
 
+const OpeningRouter = require('./Routes/OpeningRoutes');
+
 const challengeRoutes = require('./Routes/ChallengeRouter');
 app.use('/challenge', challengeRoutes);
 const PORT = process.env.PORT || 8081;
@@ -65,6 +67,7 @@ app.use('/admin', AdminRouter);
 app.use('/otp', OtpRouter);
 app.use('/coupons', CouponRouter);
 app.use('/offer', OfferRouter);    
+app.use('/openings', OpeningRouter);
 
 app.use('/tcs', TcsRouter);
 app.use('/coding', CodingRouter);

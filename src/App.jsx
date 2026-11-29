@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route, Navigate, useParams } from "react-router-dom";
+import { Routes, Route, Navigate, useParams , useNavigate} from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
@@ -32,6 +32,7 @@ import TCSCoursePracticePage from "./components/Page/TCSCoursePracticePage";
 import TCSPYQCourseDetail from "./components/Page/TCSCourseDetailPractice";
 import "./App.css";
 
+import Openings from "./pages/Openings";
 
 import TcsLayout from "./components/Page/TcsPrep/TcsLayout";
 import TcsLanding from "./components/Page/TcsPrep/TcsLanding";
@@ -93,18 +94,19 @@ const CoursePageSwitcher = () => {
 };
 
 function App() {
-  const [showJobsPopup, setShowJobsPopup] = useState(false);
+  const navigate = useNavigate();
+const openJobs = () => navigate("/openings");
 
   return (
     <div className="app">
-      <Navbar showJobsPopup={showJobsPopup} setShowJobsPopup={setShowJobsPopup} />
+      <Navbar showJobsPopup={false} setShowJobsPopup={openJobs} />
       <SessionExpiredModal />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={
           <>
             <HeroSection />
-            <OfferSection setShowJobsPopup={setShowJobsPopup} />
+           <OfferSection setShowJobsPopup={openJobs} />
             <CommunitySection />
           </>
         } />
@@ -167,6 +169,8 @@ function App() {
   
 </Route>
         <Route path="/reviews" element={<ReviewsPage />} />
+
+        <Route path="/openings" element={<Openings />} />
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

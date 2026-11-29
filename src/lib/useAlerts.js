@@ -1,0 +1,45 @@
+import { useState, useEffect, useCallback } from "react";
+import { getMessaging, getToken, isSupported } from "firebase/messaging";
+import { app, VAPID_KEY } from "./firebase";
+import { subscribePush, unsubscribePush } from "./openingsApi";
+
+const KEY = "se_fcm_token";
+
+export default function useAlerts() {
+  const [on, setOn] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    setOn(!!localStorage.getItem(KEY) && "Notification" in window && Notification.permission === "granted");
+  }, []);
+
+  const turnOn = useCallback(async () => {
+    if (!(await isSupported())) return setMsg("This browser does not support notifications.");
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") return setMsg("Notifications are blocked. Please allow them in your browser settings.");
+    const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    await subscribePush(token);
+    localStorage.setItem(KEY, token);
+    setOn(true);
+    setMsg("Alerts are on! We will notify you about new openings.");
+  }, []);
+
+  const turnOff = useCallback(async () => {
+    const token = localStorage.getItem(KEY);
+    if (token) await unsubscribePush(token);
+    localStorage.removeItem(KEY);
+    setOn(false);
+    setMsg("Alerts turned off.");
+  }, []);
+
+  const toggle = async () => {
+    setBusy(true);
+    try { on ? await turnOff() : await turnOn(); }
+    catch (e) { console.error(e); setMsg("Something went wrong. Please try again."); }
+    setBusy(false);
+  };
+
+  return { on, busy, msg, toggle };
+}

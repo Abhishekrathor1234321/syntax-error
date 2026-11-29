@@ -1,0 +1,103 @@
+const Opening = require("../Models/Opening");
+const PushSubscriber = require("../Models/PushSubscriber");
+const { notifyAll } = require("../Services/pushService");
+
+const clean = (b = {}) => ({
+  type: b.type === "Internship" ? "Internship" : "Job",
+  company: String(b.company || "").trim(),
+  title: String(b.title || "").trim(),
+  message: String(b.message || "").trim(),
+  applyLink: String(b.applyLink || "").trim(),
+});
+const isValid = (d) => d.title && d.message && /^https?:\/\//i.test(d.applyLink);
+
+// PUBLIC: all openings, newest first
+exports.list = async (req, res) => {
+  try {
+    const openings = await Opening.find().sort({ createdAt: -1 }).limit(200).lean();
+    res.json({ success: true, openings });
+  } catch (e) {
+    res.status(500).json({ success: false, message: "Could not load openings" });
+  }
+};
+
+// ADMIN: create a post
+exports.create = async (req, res) => {
+  try {
+    const data = clean(req.body);
+    if (!isValid(data)) return res.status(400).json({ success: false, message: "Title, message and a valid apply link are required" });
+    const notify = req.body.notify === true;
+    const opening = await Opening.create({ ...data, notify });
+
+    if (notify) {
+      try {
+        await notifyAll({
+          title: `New ${data.type}: ${data.title}`,
+          body: `${data.company ? data.company + " is hiring. " : ""}Tap to see details on Syntax Error.`,
+        });
+      } catch (e) { console.error("Push failed:", e.message); } // the post stays saved even if the push fails
+    }
+    res.json({ success: true, opening });
+  } catch (e) {
+    res.status(500).json({ success: false, message: "Could not create opening" });
+  }
+};
+
+// ADMIN: edit (createdAt and likes stay the same, no notification is sent again)
+exports.update = async (req, res) => {
+  try {
+    const data = clean(req.body);
+    if (!isValid(data)) return res.status(400).json({ success: false, message: "Title, message and a valid apply link are required" });
+    const opening = await Opening.findByIdAndUpdate(req.params.id, data, { new: true });
+    if (!opening) return res.status(404).json({ success: false, message: "Opening not found" });
+    res.json({ success: true, opening });
+  } catch (e) {
+    res.status(500).json({ success: false, message: "Could not update opening" });
+  }
+};
+
+// ADMIN: delete a post
+exports.remove = async (req, res) => {
+  try {
+    await Opening.findByIdAndDelete(req.params.id);
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, message: "Could not delete opening" });
+  }
+};
+
+// PUBLIC: like / unlike
+exports.like = async (req, res) => {
+  try {
+    const liked = req.body.liked === true;
+    const filter = liked ? { _id: req.params.id } : { _id: req.params.id, likes: { $gt: 0 } };
+    const opening = await Opening.findOneAndUpdate(filter, { $inc: { likes: liked ? 1 : -1 } }, { new: true });
+    res.json({ success: true, likes: opening ? opening.likes : 0 });
+  } catch (e) {
+    res.status(500).json({ success: false });
+  }
+};
+
+// PUBLIC: save / remove a push token
+exports.subscribe = async (req, res) => {
+  const token = String(req.body.token || "");
+  if (!token) return res.status(400).json({ success: false });
+  await PushSubscriber.updateOne({ token }, { token }, { upsert: true });
+  res.json({ success: true });
+};
+
+exports.unsubscribe = async (req, res) => {
+  const token = String(req.body.token || "");
+  if (token) await PushSubscriber.deleteOne({ token });
+  res.json({ success: true });
+};
+
+// PUBLIC: how many people have alerts turned on
+exports.subscriberCount = async (req, res) => {
+  try {
+    const count = await PushSubscriber.countDocuments();
+    res.json({ success: true, count });
+  } catch (e) {
+    res.status(500).json({ success: false });
+  }
+};

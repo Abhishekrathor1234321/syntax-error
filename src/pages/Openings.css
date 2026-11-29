@@ -1,0 +1,25 @@
+.op-wrap{--card:#fff;--ink:#14172b;--mute:#5d6280;--line:#e3e5f0;--brand:#4338ca;--brand2:#7c3aed;--new:#0d9488;--warn:#e11d48;--chip:#eceefe;
+max-width:860px;margin:0 auto;padding:110px 16px 60px;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6}
+@media (prefers-color-scheme:dark){.op-wrap{--card:#1b1e3a;--ink:#eef0ff;--mute:#a4a9cc;--line:#2c3058;--brand:#8b85ff;--brand2:#b794ff;--new:#2dd4bf;--warn:#fb7185;--chip:#262a52}}
+.op-hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:30px 24px;margin-bottom:20px}
+.op-hero h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 8px}
+.op-hero p{margin:0 0 18px;max-width:52ch;opacity:.92}
+.op-note{display:block;margin-top:10px}
+.op-btn,.op-bell,.op-filters button{font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.op-bell{background:#fff;color:#3b30b8}.op-bell.on{background:#14b8a6;color:#fff}
+.op-bell:focus-visible,.op-btn:focus-visible,.op-filters button:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.op-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.op-filters button{background:var(--card);color:var(--mute);border:1px solid var(--line);padding:8px 16px;border-radius:99px}
+.op-filters button.act{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.op-post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.op-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--mute)}
+.op-tag{background:var(--chip);color:var(--brand);font-weight:700;padding:3px 11px;border-radius:99px;font-size:12px}
+.op-tag.int{color:var(--new)}
+.op-post h3{font-size:19px;margin:0 0 8px}
+.op-msg{overflow-wrap:anywhere;margin-bottom:16px}
+.op-msg strong{background:linear-gradient(transparent 62%,rgba(124,58,237,.22) 0)}
+.op-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.op-btn.primary{background:var(--brand);color:#fff}
+.op-btn.like{background:var(--chip);color:var(--ink)}.op-btn.like.liked{background:var(--warn);color:#fff}
+.op-empty{text-align:center;color:var(--mute);padding:40px 10px;border:2px dashed var(--line);border-radius:18px}
+.op-count{margin:14px 0 0;font-size:14px;font-weight:700;opacity:.95}
