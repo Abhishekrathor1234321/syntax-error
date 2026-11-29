@@ -20,7 +20,8 @@ export default function useAlerts() {
     if (perm !== "granted") return setMsg("Notifications are blocked. Please allow them in your browser settings.");
     const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
     const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-    await subscribePush(token);
+    const res = await subscribePush(token);
+    if (!res.ok) throw new Error(`Could not save your subscription (server ${res.status})`);
     localStorage.setItem(KEY, token);
     setOn(true);
     setMsg("Alerts are on! We will notify you about new openings.");
@@ -37,7 +38,7 @@ export default function useAlerts() {
   const toggle = async () => {
     setBusy(true);
     try { on ? await turnOff() : await turnOn(); }
-    catch (e) { console.error(e); setMsg("Something went wrong. Please try again."); }
+    catch (e) { console.error(e); setMsg(`Something went wrong: ${e.code || e.message}`); }
     setBusy(false);
   };
 

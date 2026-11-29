@@ -27,7 +27,7 @@ export default function Openings() {
   const [filter, setFilter] = useState("all");
   const [liked, setLiked] = useState(() => JSON.parse(localStorage.getItem("se_liked") || "[]"));
   const { on, busy, msg, toggle } = useAlerts();
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(null); // null = not loaded yet
 
   useEffect(() => {
     getOpenings()
@@ -61,8 +61,12 @@ export default function Openings() {
           {on ? "🔔 Alerts are on (tap to turn off)" : "🔔 Get free alerts"}
         </button>
         {msg && <small role="status" className="op-note">{msg}</small>}
-        {count > 0 && (
-          <p className="op-count">👥 {count.toLocaleString("en-IN")} {count === 1 ? "person has" : "people have"} alerts turned on</p>
+        {count !== null && (
+          <p className="op-count">
+            👥 {count === 0
+              ? "Be the first to turn on alerts"
+              : `${count.toLocaleString("en-IN")} ${count === 1 ? "person has" : "people have"} alerts turned on`}
+          </p>
         )}
       </header>
 
