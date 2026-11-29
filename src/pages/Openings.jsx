@@ -19,6 +19,7 @@ const when = (ms) => {
   const d = Math.round((sod(Date.now()) - sod(ms)) / DAY);
   return d <= 0 ? "Today" : d === 1 ? "Yesterday" : `${d} days ago`;
 };
+const SHARE_URL = "https://syntaxerrorr.com/openings"; // link that gets shared
 const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : "#");
 
 export default function Openings() {
@@ -28,6 +29,9 @@ export default function Openings() {
   const [liked, setLiked] = useState(() => JSON.parse(localStorage.getItem("se_liked") || "[]"));
   const { on, busy, msg, toggle } = useAlerts();
   const [count, setCount] = useState(null); // null = not loaded yet
+  const [copiedId, setCopiedId] = useState(null);
+  // a shared link looks like /openings#<postId>; that post gets scrolled to and highlighted
+  const [focusId] = useState(() => window.location.hash.slice(1) || null);
 
   useEffect(() => {
     getOpenings()
@@ -41,6 +45,12 @@ export default function Openings() {
     getSubscriberCount().then((d) => d.success && setCount(d.count)).catch(() => {});
   }, [on]);
 
+  useEffect(() => {
+    if (!focusId || posts.length === 0) return;
+    const el = document.getElementById(`post-${focusId}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [posts, focusId]);
+
   const shown = useMemo(() => posts.filter((p) => inFilter(filter, p.ms)), [posts, filter]);
 
   const like = async (p) => {
@@ -50,6 +60,21 @@ export default function Openings() {
     localStorage.setItem("se_liked", JSON.stringify(next));
     setPosts((ps) => ps.map((x) => (x._id === p._id ? { ...x, likes: Math.max(0, (x.likes || 0) + (has ? -1 : 1)) } : x)));
     likeOpening(p._id, !has).catch(() => {});
+  };
+
+  // Opens the phone's share sheet; on desktop it copies the link instead
+  const share = async (p) => {
+    const text = `${p.title}${p.company ? " at " + p.company : ""}: new ${p.type.toLowerCase()} opening on Syntax Error`;
+    const url = `${SHARE_URL}#${p._id}`; // link to this exact post
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: p.title, text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopiedId(p._id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch (e) { /* the user closed the share sheet */ }
   };
 
   return (
@@ -80,7 +105,7 @@ export default function Openings() {
       {!loading && shown.length === 0 && <div className="op-empty">No openings for this filter yet. Try “All”.</div>}
 
       {shown.map((p) => (
-        <article className="op-post" key={p._id}>
+        <article id={`post-${p._id}`} className={`op-post ${p._id === focusId ? "focus" : ""}`} key={p._id}>
           <div className="op-meta">
             <span className={`op-tag ${p.type === "Internship" ? "int" : ""}`}>{p.type}</span>
             {p.company && <span>{p.company}</span>}
@@ -92,6 +117,9 @@ export default function Openings() {
             <a className="op-btn primary" href={safeUrl(p.applyLink)} target="_blank" rel="noopener noreferrer">Apply now</a>
             <button className={`op-btn like ${liked.includes(p._id) ? "liked" : ""}`} onClick={() => like(p)} aria-pressed={liked.includes(p._id)}>
               {liked.includes(p._id) ? "♥" : "♡"} {Math.max(0, p.likes || 0)}
+            </button>
+            <button className="op-btn share" onClick={() => share(p)}>
+              {copiedId === p._id ? "✓ Link copied" : "↗ Share"}
             </button>
           </div>
         </article>

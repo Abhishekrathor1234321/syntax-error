@@ -23,3 +23,6 @@ max-width:860px;margin:0 auto;padding:110px 16px 60px;color:var(--ink);font-fami
 .op-btn.like{background:var(--chip);color:var(--ink)}.op-btn.like.liked{background:var(--warn);color:#fff}
 .op-empty{text-align:center;color:var(--mute);padding:40px 10px;border:2px dashed var(--line);border-radius:18px}
 .op-count{margin:14px 0 0;font-size:14px;font-weight:700;opacity:.95}
+.op-btn.share{background:var(--chip);color:var(--ink)}
+.op-post{scroll-margin-top:110px}
+.op-post.focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(124,58,237,.35)}
