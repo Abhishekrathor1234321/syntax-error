@@ -111,7 +111,7 @@ export default function Openings() {
             {p.company && <span>{p.company}</span>}
             <span>•</span><span>{when(p.ms)}</span>
           </div>
-          <h3>{p.title}</h3>
+          {/* The title is not shown to users; it is still used for the share text and notifications */}
           <div className="op-msg"><FormattedText text={p.message} /></div>
           <div className="op-actions">
             <a className="op-btn primary" href={safeUrl(p.applyLink)} target="_blank" rel="noopener noreferrer">Apply now</a>

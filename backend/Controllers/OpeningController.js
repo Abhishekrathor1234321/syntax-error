@@ -29,15 +29,16 @@ exports.create = async (req, res) => {
     const notify = req.body.notify === true;
     const opening = await Opening.create({ ...data, notify });
 
+    let push = null;
     if (notify) {
       try {
-        await notifyAll({
+        push = await notifyAll({
           title: `New ${data.type}: ${data.title}`,
           body: `${data.company ? data.company + " is hiring. " : ""}Tap to see details on Syntax Error.`,
         });
-      } catch (e) { console.error("Push failed:", e.message); } // the post stays saved even if the push fails
+      } catch (e) { console.error("Push failed:", e.message); push = { error: e.message }; } // the post stays saved even if the push fails
     }
-    res.json({ success: true, opening });
+    res.json({ success: true, opening, push });
   } catch (e) {
     res.status(500).json({ success: false, message: "Could not create opening" });
   }

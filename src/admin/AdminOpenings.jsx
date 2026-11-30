@@ -45,7 +45,14 @@ export default function AdminOpenings({ apiBase }) {
       const res = await fetch(url, { method: editingId ? "PUT" : "POST", headers: headers(), body: JSON.stringify(f) });
       const d = await res.json();
       if (d.success) {
-        setMsg({ type: "success", text: editingId ? "✅ Post updated." : f.notify ? "✅ Published and notification sent." : "✅ Published (no notification)." });
+        let text = "✅ Published (no notification).";
+        if (editingId) text = "✅ Post updated.";
+        else if (f.notify && d.push) {
+          if (d.push.error) text = `⚠️ Published, but the notification failed: ${d.push.error}`;
+          else if (d.push.total === 0) text = "✅ Published. Nobody has turned on alerts yet, so no notification was sent.";
+          else text = `✅ Published. Notification sent to ${d.push.sent} of ${d.push.total} device(s)${d.push.failed ? ` (${d.push.failed} failed: ${d.push.firstError})` : ""}.`;
+        }
+        setMsg({ type: d.push && d.push.error ? "error" : "success", text });
         setEditingId(null); setF(empty); load();
       } else setMsg({ type: "error", text: d.message || "Could not save." });
     } catch { setMsg({ type: "error", text: "Server error. Please try again." }); }
