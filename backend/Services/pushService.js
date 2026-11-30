@@ -11,6 +11,7 @@ function initFirebase() {
     return false;
   }
   const cred = JSON.parse(raw);
+  if (typeof cred.private_key !== "string") throw new Error("private_key is missing in FIREBASE_SERVICE_ACCOUNT");
   cred.private_key = cred.private_key.replace(/\\n/g, "\n");
   admin.initializeApp({ credential: admin.credential.cert(cred) });
   return true;
@@ -18,35 +19,50 @@ function initFirebase() {
 
 // Sends a push to every subscriber and removes expired tokens from the DB.
 // Returns { total, sent, failed, firstError } so the admin can see what happened.
+// Errors are tagged with the stage they happened in, to make debugging easy.
 async function notifyAll({ title, body }) {
-  if (!initFirebase()) return { total: 0, sent: 0, failed: 0, error: "FIREBASE_SERVICE_ACCOUNT is missing on the server" };
-  const subs = await PushSubscriber.find().select("token").lean();
-  const tokens = subs.map((s) => s.token);
-  let sent = 0, failed = 0, firstError = null;
-
-  for (let i = 0; i < tokens.length; i += 500) {
-    const chunk = tokens.slice(i, i + 500);
-    const res = await admin.messaging().sendEachForMulticast({
-      tokens: chunk,
-      notification: { title, body },
-      webpush: { fcmOptions: { link: SITE_LINK } },
-    });
-    sent += res.successCount;
-    failed += res.failureCount;
-    if (!firstError) {
-      const bad = res.responses.find((r) => r.error);
-      if (bad) firstError = bad.error.code;
+  let stage = "starting Firebase";
+  try {
+    if (!initFirebase()) {
+      return { total: 0, sent: 0, failed: 0, error: "FIREBASE_SERVICE_ACCOUNT is missing on the server" };
     }
-    const dead = [];
-    res.responses.forEach((r, idx) => {
-      const code = r.error && r.error.code;
-      if (code === "messaging/registration-token-not-registered" || code === "messaging/invalid-registration-token") {
-        dead.push(chunk[idx]);
+
+    stage = "loading subscribers";
+    const subs = await PushSubscriber.find().select("token").lean();
+    const tokens = subs.map((s) => s.token).filter((t) => typeof t === "string" && t.length > 0);
+    let sent = 0, failed = 0, firstError = null;
+
+    for (let i = 0; i < tokens.length; i += 500) {
+      stage = "sending";
+      const chunk = tokens.slice(i, i + 500);
+      const res = await admin.messaging().sendEachForMulticast({
+        tokens: chunk,
+        notification: { title, body },
+        webpush: { fcmOptions: { link: SITE_LINK } },
+      });
+      sent += res.successCount;
+      failed += res.failureCount;
+      if (!firstError) {
+        const bad = res.responses.find((r) => r.error);
+        if (bad) firstError = bad.error.code || bad.error.message;
       }
-    });
-    if (dead.length) await PushSubscriber.deleteMany({ token: { $in: dead } });
+
+      stage = "cleaning expired tokens";
+      const dead = [];
+      res.responses.forEach((r, idx) => {
+        const code = r.error && r.error.code;
+        if (code === "messaging/registration-token-not-registered" || code === "messaging/invalid-registration-token") {
+          dead.push(chunk[idx]);
+        }
+      });
+      if (dead.length) await PushSubscriber.deleteMany({ token: { $in: dead } });
+    }
+    return { total: tokens.length, sent, failed, firstError };
+  } catch (e) {
+    console.error(`Push failed while ${stage}:`, e.stack || e);
+    e.message = `[${stage}] ${e.message}`;
+    throw e;
   }
-  return { total: tokens.length, sent, failed, firstError };
 }
 
 module.exports = { notifyAll };
