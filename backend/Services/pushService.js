@@ -1,10 +1,12 @@
-const admin = require("firebase-admin");
+// Modular imports: more reliable than the legacy `admin.apps` namespace, which can be undefined on Vercel
+const { initializeApp, getApps, cert } = require("firebase-admin/app");
+const { getMessaging } = require("firebase-admin/messaging");
 const PushSubscriber = require("../Models/PushSubscriber");
 
 const SITE_LINK = "https://syntaxerrorr.com/openings";
 
 function initFirebase() {
-  if (admin.apps.length) return true;
+  if (getApps().length > 0) return true;
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT; // the full service-account JSON (on a single line)
   if (!raw) {
     console.warn("FIREBASE_SERVICE_ACCOUNT missing, skipping push notifications");
@@ -13,7 +15,7 @@ function initFirebase() {
   const cred = JSON.parse(raw);
   if (typeof cred.private_key !== "string") throw new Error("private_key is missing in FIREBASE_SERVICE_ACCOUNT");
   cred.private_key = cred.private_key.replace(/\\n/g, "\n");
-  admin.initializeApp({ credential: admin.credential.cert(cred) });
+  initializeApp({ credential: cert(cred) });
   return true;
 }
 
@@ -35,7 +37,7 @@ async function notifyAll({ title, body }) {
     for (let i = 0; i < tokens.length; i += 500) {
       stage = "sending";
       const chunk = tokens.slice(i, i + 500);
-      const res = await admin.messaging().sendEachForMulticast({
+      const res = await getMessaging().sendEachForMulticast({
         tokens: chunk,
         notification: { title, body },
         webpush: { fcmOptions: { link: SITE_LINK } },
