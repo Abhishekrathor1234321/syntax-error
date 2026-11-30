@@ -9,6 +9,23 @@ const clean = (b = {}) => ({
   message: String(b.message || "").trim(),
   applyLink: String(b.applyLink || "").trim(),
 });
+// Builds the notification text from the post message: first line = headline, the rest = details.
+// "*" bold markers and WhatsApp-style "> " quote marks are removed.
+const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+const notificationText = (d) => {
+  const lines = d.message
+    .replace(/\*+/g, "")
+    .replace(/^\s*>\s?/gm, "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const headline = lines[0] || d.title;
+  const details = lines.slice(1).join("\n");
+  return {
+    title: clip(headline, 120),
+    body: clip(details || `${d.title}${d.company ? " at " + d.company : ""}`, 600),
+  };
+};
 const isValid = (d) => d.title && d.message && /^https?:\/\//i.test(d.applyLink);
 
 // PUBLIC: all openings, newest first
@@ -32,9 +49,10 @@ exports.create = async (req, res) => {
     let push = null;
     if (notify) {
       try {
+        const text = notificationText(data);
         push = await notifyAll({
-          title: `🚨 New ${data.type} opening`,
-          body: `${data.title}${data.company ? " at " + data.company : ""}. Tap to view details and apply.`,
+          title: text.title,
+          body: text.body,
           url: `https://syntaxerrorr.com/openings#${opening._id}`, // opens this exact post
         });
       } catch (e) { console.error("Push failed:", e.message); push = { error: e.message }; } // the post stays saved even if the push fails
