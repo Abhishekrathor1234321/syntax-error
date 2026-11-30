@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { getMessaging, getToken, isSupported } from "firebase/messaging";
+import { getMessaging, getToken, isSupported, onMessage } from "firebase/messaging";
 import { app, VAPID_KEY } from "./firebase";
 import { subscribePush, unsubscribePush } from "./openingsApi";
 
@@ -14,6 +14,20 @@ export default function useAlerts() {
     setOn(!!localStorage.getItem(KEY) && "Notification" in window && Notification.permission === "granted");
   }, []);
 
+  // When the site is open on screen, Firebase does not show a notification by itself, so we show it here
+  useEffect(() => {
+    let stop = () => {};
+    (async () => {
+      if (!(await isSupported()) || !("Notification" in window) || Notification.permission !== "granted") return;
+      stop = onMessage(getMessaging(app), async (payload) => {
+        const reg = await navigator.serviceWorker.getRegistration("/firebase-messaging-sw.js");
+        const n = payload.notification || {};
+        if (reg) reg.showNotification(n.title || "Syntax Error", { body: n.body, icon: "/syntax-logo.jpeg" });
+      });
+    })().catch(() => {});
+    return () => stop();
+  }, []);
+
   const turnOn = useCallback(async () => {
     if (!(await isSupported())) return setMsg("This browser does not support notifications.");
     const perm = await Notification.requestPermission();
@@ -22,9 +36,12 @@ export default function useAlerts() {
     const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
     const res = await subscribePush(token);
     if (!res.ok) throw new Error(`Could not save your subscription (server ${res.status})`);
+    const data = await res.json().catch(() => ({}));
     localStorage.setItem(KEY, token);
     setOn(true);
-    setMsg("Alerts are on! We will notify you about new openings.");
+    if (data.welcome && data.welcome.ok) setMsg("Alerts are on! A confirmation notification was just sent to this device.");
+    else if (data.welcome) setMsg(`Alerts saved, but the confirmation notification failed: ${data.welcome.error}`);
+    else setMsg("Alerts are on! We will notify you about new openings.");
   }, []);
 
   const turnOff = useCallback(async () => {

@@ -67,4 +67,20 @@ async function notifyAll({ title, body }) {
   }
 }
 
-module.exports = { notifyAll };
+// Sends one notification to a single device. Used for the "alerts are on" confirmation.
+async function notifyToken(token, { title, body }) {
+  try {
+    if (!initFirebase()) return { ok: false, error: "FIREBASE_SERVICE_ACCOUNT is missing on the server" };
+    await getMessaging().send({
+      token,
+      notification: { title, body },
+      webpush: { fcmOptions: { link: SITE_LINK } },
+    });
+    return { ok: true };
+  } catch (e) {
+    console.error("notifyToken failed:", e.code || e.message);
+    return { ok: false, error: e.code || e.message };
+  }
+}
+
+module.exports = { notifyAll, notifyToken };

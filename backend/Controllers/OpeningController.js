@@ -1,6 +1,6 @@
 const Opening = require("../Models/Opening");
 const PushSubscriber = require("../Models/PushSubscriber");
-const { notifyAll } = require("../Services/pushService");
+const { notifyAll, notifyToken } = require("../Services/pushService");
 
 const clean = (b = {}) => ({
   type: b.type === "Internship" ? "Internship" : "Job",
@@ -83,8 +83,16 @@ exports.like = async (req, res) => {
 exports.subscribe = async (req, res) => {
   const token = String(req.body.token || "");
   if (!token) return res.status(400).json({ success: false });
-  await PushSubscriber.updateOne({ token }, { token }, { upsert: true });
-  res.json({ success: true });
+  const r = await PushSubscriber.updateOne({ token }, { token }, { upsert: true });
+  // New subscriber: send a confirmation notification right away, so they can see that alerts work
+  let welcome = null;
+  if (r.upsertedCount > 0) {
+    welcome = await notifyToken(token, {
+      title: "Alerts are on ✅",
+      body: "We will notify you when a new job or internship is posted.",
+    });
+  }
+  res.json({ success: true, welcome });
 };
 
 exports.unsubscribe = async (req, res) => {
