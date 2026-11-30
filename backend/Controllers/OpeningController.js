@@ -33,8 +33,9 @@ exports.create = async (req, res) => {
     if (notify) {
       try {
         push = await notifyAll({
-          title: `New ${data.type}: ${data.title}`,
-          body: `${data.company ? data.company + " is hiring. " : ""}Tap to see details on Syntax Error.`,
+          title: `🚨 New ${data.type} opening`,
+          body: `${data.title}${data.company ? " at " + data.company : ""}. Tap to view details and apply.`,
+          url: `https://syntaxerrorr.com/openings#${opening._id}`, // opens this exact post
         });
       } catch (e) { console.error("Push failed:", e.message); push = { error: e.message }; } // the post stays saved even if the push fails
     }
@@ -88,8 +89,8 @@ exports.subscribe = async (req, res) => {
   let welcome = null;
   if (r.upsertedCount > 0) {
     welcome = await notifyToken(token, {
-      title: "Alerts are on ✅",
-      body: "We will notify you when a new job or internship is posted.",
+      title: "You're all set! 🔔",
+      body: "You will get an alert here whenever Syntax Error posts a new job or internship.",
     });
   }
   res.json({ success: true, welcome });

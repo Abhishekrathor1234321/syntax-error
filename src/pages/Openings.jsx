@@ -31,7 +31,12 @@ export default function Openings() {
   const [count, setCount] = useState(null); // null = not loaded yet
   const [copiedId, setCopiedId] = useState(null);
   // a shared link looks like /openings#<postId>; that post gets scrolled to and highlighted
-  const [focusId] = useState(() => window.location.hash.slice(1) || null);
+  const [focusId, setFocusId] = useState(() => window.location.hash.slice(1) || null);
+  useEffect(() => {
+    const onHash = () => setFocusId(window.location.hash.slice(1) || null);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     getOpenings()

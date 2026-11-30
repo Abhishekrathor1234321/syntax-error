@@ -21,8 +21,14 @@ export default function useAlerts() {
       if (!(await isSupported()) || !("Notification" in window) || Notification.permission !== "granted") return;
       stop = onMessage(getMessaging(app), async (payload) => {
         const reg = await navigator.serviceWorker.getRegistration("/firebase-messaging-sw.js");
-        const n = payload.notification || {};
-        if (reg) reg.showNotification(n.title || "Syntax Error", { body: n.body, icon: "/syntax-logo.jpeg" });
+        const d = payload.data || payload.notification || {};
+        if (reg) {
+          reg.showNotification(d.title || "Syntax Error", {
+            body: d.body,
+            icon: "/syntax-logo.jpeg",
+            data: { url: d.url || "https://syntaxerrorr.com/openings" },
+          });
+        }
       });
     })().catch(() => {});
     return () => stop();

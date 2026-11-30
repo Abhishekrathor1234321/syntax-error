@@ -19,10 +19,17 @@ function initFirebase() {
   return true;
 }
 
+// We send "data-only" messages. The service worker (public/firebase-messaging-sw.js) turns them into
+// a notification itself, which lets us control the text, the icon and the page that opens on tap.
+const buildMessage = ({ title, body, url }) => ({
+  data: { title: String(title), body: String(body), url: String(url || SITE_LINK) },
+  webpush: { headers: { TTL: "86400", Urgency: "high" } }, // deliver within a day, even if the phone was offline
+});
+
 // Sends a push to every subscriber and removes expired tokens from the DB.
 // Returns { total, sent, failed, firstError } so the admin can see what happened.
 // Errors are tagged with the stage they happened in, to make debugging easy.
-async function notifyAll({ title, body }) {
+async function notifyAll({ title, body, url }) {
   let stage = "starting Firebase";
   try {
     if (!initFirebase()) {
@@ -37,11 +44,7 @@ async function notifyAll({ title, body }) {
     for (let i = 0; i < tokens.length; i += 500) {
       stage = "sending";
       const chunk = tokens.slice(i, i + 500);
-      const res = await getMessaging().sendEachForMulticast({
-        tokens: chunk,
-        notification: { title, body },
-        webpush: { fcmOptions: { link: SITE_LINK } },
-      });
+      const res = await getMessaging().sendEachForMulticast({ tokens: chunk, ...buildMessage({ title, body, url }) });
       sent += res.successCount;
       failed += res.failureCount;
       if (!firstError) {
@@ -68,14 +71,10 @@ async function notifyAll({ title, body }) {
 }
 
 // Sends one notification to a single device. Used for the "alerts are on" confirmation.
-async function notifyToken(token, { title, body }) {
+async function notifyToken(token, { title, body, url }) {
   try {
     if (!initFirebase()) return { ok: false, error: "FIREBASE_SERVICE_ACCOUNT is missing on the server" };
-    await getMessaging().send({
-      token,
-      notification: { title, body },
-      webpush: { fcmOptions: { link: SITE_LINK } },
-    });
+    await getMessaging().send({ token, ...buildMessage({ title, body, url }) });
     return { ok: true };
   } catch (e) {
     console.error("notifyToken failed:", e.code || e.message);
