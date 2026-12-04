@@ -8,6 +8,8 @@ import AdminOfferControl from "./Adminoffercontrol";
 
 import AdminOpenings from "../../admin/AdminOpenings";
 
+import AdminJobs from "../../admin/AdminJobs";
+
 const COURSES = [
   "The Complete Data Structure & Algorithm Course 2026",
   "Complete Aptitude Course 2026",
@@ -490,7 +492,7 @@ useEffect(() => {
 
       {/* Tabs */}
       <div style={{ display: "flex", gap: "12px", margin: "24px 0 16px", flexWrap: "wrap" }}>
-       {["sales", "tracking", "grant", "coupons", "offer", "tcsprep", "openings"].map(tab => (
+       {["sales", "tracking", "grant", "coupons", "offer", "tcsprep", "openings", "jobs"].map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -507,6 +509,7 @@ useEffect(() => {
             {tab === "offer" && "🎉 Offer Popup"}
             {tab === "tcsprep" && "🎯 TCS Prep"}
             {tab === "openings" && "💼 Jobs & Internships"}
+            {tab === "jobs" && "🧑‍💼 Jobs Portal"}
           </button>
         ))}
       </div>
@@ -957,6 +960,12 @@ useEffect(() => {
     <AdminOpenings apiBase={API_BASE} />
   </div>
 )}
+
+  {activeTab === "jobs" && (
+        <div style={{ padding: "0 0 40px" }}>
+          <AdminJobs />
+        </div>
+      )}
 
       {/* ✅ NEW — Offer Popup Tab */}
       {activeTab === "offer" && (

@@ -34,6 +34,8 @@ import "./App.css";
 
 import Openings from "./pages/Openings";
 
+import Jobs from "./pages/Jobs";                       // Openings import ke neeche
+
 import TcsLayout from "./components/Page/TcsPrep/TcsLayout";
 import TcsLanding from "./components/Page/TcsPrep/TcsLanding";
 
@@ -95,7 +97,7 @@ const CoursePageSwitcher = () => {
 
 function App() {
   const navigate = useNavigate();
-const openJobs = () => navigate("/openings");
+const openJobs = () => navigate("/jobs");
 
   return (
     <div className="app">
@@ -171,6 +173,8 @@ const openJobs = () => navigate("/openings");
         <Route path="/reviews" element={<ReviewsPage />} />
 
         <Route path="/openings" element={<Openings />} />
+
+        <Route path="/jobs" element={<Jobs />} />               // /openings wale Route ke neeche
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

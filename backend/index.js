@@ -20,6 +20,7 @@ const OtpRouter = require('./Routes/OtpRouter'); // ← upar le aao
 const OfferRouter = require('./Routes/OfferRouter');  
 
 const OpeningRouter = require('./Routes/OpeningRoutes');
+const JobRouter = require('./Routes/JobRoutes');
 
 const challengeRoutes = require('./Routes/ChallengeRouter');
 app.use('/challenge', challengeRoutes);
@@ -68,7 +69,7 @@ app.use('/otp', OtpRouter);
 app.use('/coupons', CouponRouter);
 app.use('/offer', OfferRouter);    
 app.use('/openings', OpeningRouter);
-
+app.use('/jobs', JobRouter);
 app.use('/tcs', TcsRouter);
 app.use('/coding', CodingRouter);
 
