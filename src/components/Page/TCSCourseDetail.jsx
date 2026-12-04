@@ -334,7 +334,7 @@ const formattedOfferTime =
             coupons: {},
           }}
           onClose={() => setShowCheckout(false)}
-          onProceed={handleProceed}
+        onProceed={handleProceedPayment}
         />
       )}
 

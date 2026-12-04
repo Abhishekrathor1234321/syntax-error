@@ -149,7 +149,7 @@ function DSACourseDetail() {
             }
           }}
           onClose={() => setShowCheckout(false)}
-          onProceed={handleProceed}
+       onProceed={handleProceedPayment}
         />
       )}
 
