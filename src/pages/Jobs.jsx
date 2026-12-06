@@ -13,7 +13,7 @@ const BRANCHES = ["CSE", "IT", "ECE", "EEE", "Mechanical", "Civil", "AI/ML", "Da
 const YEARS = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
 const STAGES = ["Saved", "Applied", "Assessment", "Interview", "Selected", "Rejected"];
 const DATES = [["", "Any time"], ["today", "Today"], ["yesterday", "Yesterday"], ["7d", "Last 7 days"], ["30d", "Last 30 days"], ["custom", "Custom"]];
-const VIEWS = [["all", "All jobs", "🌐"], ["me", "For me", "🎯"], ["closing", "Closing soon", "⏳"], ["remote", "Remote", "🏡"], ["trending", "Trending", "🔥"], ["saved", "Saved", "⭐"], ["applied", "Applied", "📨"]];
+const VIEWS = [["all", "All jobs", "🌐"], ["me", "My Profile", "🧑‍🏫"], ["closing", "Closing soon", "⏳"], ["remote", "Remote", "🏡"], ["trending", "Trending", "🔥"], ["saved", "Saved", "⭐"], ["applied", "Applied", "📨"]];
 const EMPTY = { q: "", batch: "", degree: "", branch: "", type: "", workMode: "", location: "", company: "", role: "", minSalary: "", date: "", from: "", to: "", sort: "newest" };
 
 const fmt = (d) => new Date(d).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
