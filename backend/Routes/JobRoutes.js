@@ -4,6 +4,7 @@ const c = require("../Controllers/JobController");
 
 const ensureAuth = require("../Middlewares/Auth");
 const adminOnly = require("../Middlewares/Admin");
+const jobsStaff = require("../Middlewares/JobsStaff"); // owner admin OR an email added as a job manager
 const User = require("../Models/User");
 
 // ensureAuth puts the decoded JWT in req.user. Use its id if present, otherwise find the user by email.
@@ -34,6 +35,14 @@ router.get("/referrals", c.referrals);
 router.get("/calendar", c.calendar);
 router.get("/compare", c.compare);
 router.get("/company/:slug", c.byCompany);
+router.get("/visitors/count", c.visitorCount);
+router.post("/visitors/hit", c.visitorHit);
+
+// ----- Jobs team access (these MUST stay above "/:id") -----
+router.get("/staff/me", ensureAuth, c.staffMe);
+router.get("/staff/managers", ensureAuth, adminOnly, c.managersList);
+router.post("/staff/managers", ensureAuth, adminOnly, c.managersAdd);
+router.delete("/staff/managers/:mid", ensureAuth, adminOnly, c.managersRemove);
 
 // ----- Logged-in students (these MUST stay above "/:id") -----
 router.get("/profile", ...student, c.getProfile);
@@ -42,10 +51,12 @@ router.get("/for-me", ...student, c.forMe);
 router.get("/me/tracker", ...student, c.myTracker);
 
 // ----- Admin (these MUST stay above "/:id") -----
-router.get("/admin/list", ensureAuth, adminOnly, c.adminList);
-router.get("/admin/counts", ensureAuth, adminOnly, c.adminCounts);
-router.get("/admin/duplicates", ensureAuth, adminOnly, c.duplicates);
-router.post("/", ensureAuth, adminOnly, c.create);
+router.get("/admin/list", ensureAuth, jobsStaff, c.adminList);
+router.get("/admin/counts", ensureAuth, jobsStaff, c.adminCounts);
+router.get("/admin/duplicates", ensureAuth, jobsStaff, c.duplicates);
+router.post("/admin/parse", ensureAuth, jobsStaff, c.parse);
+router.post("/admin/bulk", ensureAuth, jobsStaff, c.bulk);
+router.post("/", ensureAuth, jobsStaff, c.create);
 
 // ----- Single job -----
 router.get("/:id", c.getOne);
@@ -53,8 +64,8 @@ router.get("/:id/similar", c.similar);
 router.put("/:id/track", ...student, c.track);
 router.post("/:id/viewed", ...student, c.markViewed);
 router.post("/:id/report", ...student, c.report);
-router.put("/:id/status", ensureAuth, adminOnly, c.setStatus);
-router.put("/:id", ensureAuth, adminOnly, c.update);
-router.delete("/:id", ensureAuth, adminOnly, c.remove);
+router.put("/:id/status", ensureAuth, jobsStaff, c.setStatus);
+router.put("/:id", ensureAuth, jobsStaff, c.update);
+router.delete("/:id", ensureAuth, jobsStaff, c.remove);
 
 module.exports = router;

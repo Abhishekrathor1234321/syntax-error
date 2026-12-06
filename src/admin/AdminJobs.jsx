@@ -41,6 +41,158 @@ const toBody = (f) => ({
 const Row = ({ children }) => <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}>{children}</div>;
 const In = ({ f, set, k, l, ...p }) => <div><label style={label}>{l}</label><input value={f[k]} onChange={set(k)} style={field} {...p} /></div>;
 
+
+// ---------- Bulk post: paste ONE message with many jobs, review, publish ----------
+const toRow = (p) => ({
+  inc: !p.existing && !p.dup && !!p.applyLink, open: false, warnings: p.warnings || [], existing: p.existing,
+  title: p.title, company: p.company, applyLink: p.applyLink || "", type: p.type, workMode: p.workMode,
+  locations: (p.locations || []).join(", "), skills: (p.skills || []).join(", "),
+  batches: (p.eligibility?.batches || []).join(", "), degrees: (p.eligibility?.degrees || []).join(", "),
+  branches: (p.eligibility?.branches || []).join(", "), notes: p.eligibility?.notes || "",
+  salaryText: p.salary?.text || "", sMin: p.salary?.min ?? "", sMax: p.salary?.max ?? "", sPeriod: p.salary?.period || "month",
+  expiry: p.expiryDate ? p.expiryDate.slice(0, 10) : "", description: p.description || "",
+});
+const rowBody = (r) => ({
+  title: r.title, company: r.company, applyLink: r.applyLink, type: r.type, workMode: r.workMode,
+  locations: r.locations, skills: r.skills, description: r.description,
+  expiryDate: r.expiry ? new Date(`${r.expiry}T23:59:00+05:30`).toISOString() : null,
+  eligibility: { batches: r.batches, degrees: r.degrees, branches: r.branches, notes: r.notes },
+  salary: { min: r.sMin, max: r.sMax, period: r.sPeriod, text: r.salaryText },
+});
+const small = { ...field, padding: "8px 10px", fontSize: 13 };
+
+function BulkPost({ onDone }) {
+  const [text, setText] = useState("");
+  const [rows, setRows] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const upd = (i, patch) => setRows((r) => r.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+  const ed = (i, k, ph, w) => <input value={rows[i][k]} placeholder={ph} onChange={(e) => upd(i, { [k]: e.target.value })} style={{ ...small, ...(w ? { gridColumn: w } : {}) }} />;
+
+  const split = async () => {
+    setBusy(true); setMsg(null);
+    try {
+      const d = await jobsApi.parse(text);
+      if (!d.success) setMsg({ ok: false, text: d.message || "Could not read the message." });
+      else if (!d.jobs.length) setMsg({ ok: false, text: "No jobs found. Put the apply link inside every job." });
+      else setRows(d.jobs.map(toRow));
+    } catch { setMsg({ ok: false, text: "Server error. Please try again." }); }
+    setBusy(false);
+  };
+
+  const publish = async () => {
+    const sel = rows.filter((r) => r.inc);
+    if (!sel.length) return setMsg({ ok: false, text: "Select at least one job." });
+    setBusy(true); setMsg(null);
+    let created = 0, skipped = 0; const failed = [];
+    try {
+      for (let i = 0; i < sel.length; i += 10) { // 10 at a time keeps every request small
+        const d = await jobsApi.bulk(sel.slice(i, i + 10).map(rowBody));
+        if (!d.success) throw new Error(d.message || "failed");
+        created += d.created; skipped += d.skipped.length; failed.push(...d.failed);
+      }
+      setMsg({ ok: !failed.length, text: `✅ ${created} published${skipped ? ` · ${skipped} skipped (already posted)` : ""}${failed.length ? ` · ${failed.length} failed: ${failed.map((f) => `${f.title} (${f.reason})`).join("; ")}` : ""}` });
+      setRows(null); setText(""); onDone();
+    } catch (e) { setMsg({ ok: false, text: `Stopped after ${created} job(s): ${e.message}` }); }
+    setBusy(false);
+  };
+
+  const chosen = rows ? rows.filter((r) => r.inc).length : 0;
+  return (
+    <div style={{ background: "#1e293b", borderRadius: 12, padding: 24, marginBottom: 24, maxWidth: 820 }}>
+      <h2 style={{ color: "white", marginBottom: 6 }}>⚡ Bulk post</h2>
+      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 14 }}>
+        Paste one message with many jobs (one after another). Every job needs its apply link; everything else is optional. You can check and fix each job before it goes live.
+      </p>
+      {!rows && (
+        <>
+          <textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} style={{ ...field, resize: "vertical" }}
+            placeholder={"Company: Infosys\nRole: Systems Engineer\nEligibility: B.Tech 2025/26 batch\nApply: https://...\n\nCompany: Wipro\nApply: https://...\n\n(Salary, role, location and dates are optional.)"} />
+          <button onClick={split} disabled={busy || text.trim().length < 20} style={{ ...btn(busy ? "#334155" : "#3b82f6"), padding: "12px 20px", fontSize: 15, marginTop: 12 }}>
+            {busy ? "⏳ Reading..." : "✂️ Split into jobs"}
+          </button>
+        </>
+      )}
+      {rows && (
+        <>
+          <div style={{ color: "#e2e8f0", fontSize: 14, marginBottom: 10 }}>Found <b>{rows.length}</b> job(s). <b>{chosen}</b> selected.</div>
+          {rows.map((r, i) => (
+            <div key={i} style={{ background: "#0f172a", borderRadius: 10, padding: 12, marginBottom: 8, opacity: r.inc ? 1 : 0.55 }}>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                <input type="checkbox" checked={r.inc} onChange={(e) => upd(i, { inc: e.target.checked })} />
+                <div style={{ flex: 1, minWidth: 200, color: "#e2e8f0", fontSize: 14 }}>
+                  <b>{r.title}</b> · {r.company}
+                  <div style={{ fontSize: 12, color: "#94a3b8" }}>
+                    {r.type} · {r.workMode}{r.batches && ` · ${r.batches}`}{r.degrees && ` · ${r.degrees}`}{r.branches && ` · ${r.branches}`}{r.salaryText && ` · ${r.salaryText}`}
+                  </div>
+                  {r.warnings.map((w, k) => <span key={k} style={{ display: "inline-block", marginTop: 4, marginRight: 6, fontSize: 11, padding: "2px 8px", borderRadius: 99, background: "#422006", color: "#fbbf24" }}>{w}</span>)}
+                </div>
+                <button type="button" style={btn("#334155")} onClick={() => upd(i, { open: !r.open })}>{r.open ? "Close" : "Edit"}</button>
+              </div>
+              {r.open && (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 8, marginTop: 10 }}>
+                  {ed(i, "title", "Role / title")}{ed(i, "company", "Company")}{ed(i, "applyLink", "Apply link", "1 / -1")}
+                  <select value={r.type} onChange={(e) => upd(i, { type: e.target.value })} style={small}><option>Internship</option><option>Full-time</option><option>Part-time</option></select>
+                  <select value={r.workMode} onChange={(e) => upd(i, { workMode: e.target.value })} style={small}><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+                  {ed(i, "locations", "Locations")}{ed(i, "batches", "Batches (2025, 2026)")}{ed(i, "degrees", "Degrees")}{ed(i, "branches", "Branches")}
+                  {ed(i, "salaryText", "Salary / stipend text")}
+                  <input type="date" value={r.expiry} onChange={(e) => upd(i, { expiry: e.target.value })} style={small} title="Last date (empty = no deadline)" />
+                  {ed(i, "notes", "Eligibility notes", "1 / -1")}
+                </div>
+              )}
+            </div>
+          ))}
+          <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+            <button onClick={publish} disabled={busy || !chosen} style={{ ...btn(busy || !chosen ? "#334155" : "#22c55e"), padding: "12px 20px", fontSize: 15 }}>{busy ? "⏳ Publishing..." : `✅ Publish ${chosen} job(s)`}</button>
+            <button onClick={() => setRows(null)} disabled={busy} style={{ ...btn("#334155"), padding: "12px 20px", fontSize: 15 }}>← Back to message</button>
+          </div>
+        </>
+      )}
+      {msg && <div style={{ marginTop: 12, padding: "12px 16px", borderRadius: 8, fontWeight: 600, fontSize: 14, background: msg.ok ? "#14532d" : "#450a0a", color: msg.ok ? "#4ade80" : "#f87171" }}>{msg.text}</div>}
+    </div>
+  );
+}
+
+
+// ---------- Who can post jobs (visible only to the owner admin; the server refuses everyone else) ----------
+function JobManagers() {
+  const [list, setList] = useState(null); // null = not the owner (or still loading): the box stays hidden
+  const [email, setEmail] = useState("");
+  const [msg, setMsg] = useState(null);
+  const load = () => jobsApi.managers().then((d) => setList(d.success ? d.managers : null)).catch(() => setList(null));
+  useEffect(() => { load(); }, []);
+  if (list === null) return null;
+
+  const add = async (e) => {
+    e.preventDefault();
+    const d = await jobsApi.addManager(email).catch(() => null);
+    if (d && d.success) { setEmail(""); setMsg({ ok: true, text: `✅ ${d.manager.email} can now post jobs.` }); load(); }
+    else setMsg({ ok: false, text: (d && d.message) || "Could not add." });
+  };
+  const remove = async (m) => { if (window.confirm(`Remove access for ${m.email}?`)) { await jobsApi.removeManager(m._id); load(); } };
+
+  return (
+    <div style={{ background: "#1e293b", borderRadius: 12, padding: 24, marginBottom: 24, maxWidth: 820 }}>
+      <h2 style={{ color: "white", marginBottom: 6 }}>👥 Who can post jobs</h2>
+      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 14 }}>
+        Add the email a person uses to log in to Syntax Error. On the Jobs page they will see a Dashboard button, and can add and edit jobs. They cannot see sales or anything else.
+      </p>
+      <form onSubmit={add} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="helper@gmail.com" style={{ ...field, flex: 1, minWidth: 220 }} />
+        <button style={{ ...btn("#22c55e"), padding: "10px 18px", fontSize: 14 }}>Give access</button>
+      </form>
+      {msg && <div style={{ marginTop: 10, fontSize: 13, fontWeight: 600, color: msg.ok ? "#4ade80" : "#f87171" }}>{msg.text}</div>}
+      {list.length === 0 && <p style={{ color: "#94a3b8", fontSize: 13, marginTop: 12 }}>No one added yet.</p>}
+      {list.map((m) => (
+        <div key={m._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderTop: "1px solid #334155", marginTop: 8, color: "#e2e8f0", fontSize: 14 }}>
+          <span>{m.email}</span>
+          <button onClick={() => remove(m)} style={btn("#450a0a", "#f87171")}>Remove</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function AdminJobs() {
   const [f, setF] = useState(blank);
   const [editId, setEditId] = useState(null);
@@ -103,6 +255,8 @@ export default function AdminJobs() {
 
   return (
     <div>
+      <JobManagers />
+      <BulkPost onDone={load} />
       <form onSubmit={save} style={{ background: "#1e293b", borderRadius: 12, padding: 24, marginBottom: 24, maxWidth: 820 }}>
         <h2 style={{ color: "white", marginBottom: 16 }}>{editId ? "✏️ Edit Job" : "🧑‍💼 Add Job / Internship"}</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

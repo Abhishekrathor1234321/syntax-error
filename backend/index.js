@@ -39,7 +39,7 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: "1mb" }));
 
 app.get('/ping', (req, res) => {
     res.send('PONG');

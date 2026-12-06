@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { trackVisitor } from "./lib/jobsApi";
 import { Routes, Route, Navigate, useParams , useNavigate} from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -35,6 +36,8 @@ import "./App.css";
 import Openings from "./pages/Openings";
 
 import Jobs from "./pages/Jobs";                       // Openings import ke neeche
+
+import JobsManage from "./pages/JobsManage";
 
 import TcsLayout from "./components/Page/TcsPrep/TcsLayout";
 import TcsLanding from "./components/Page/TcsPrep/TcsLanding";
@@ -97,6 +100,7 @@ const CoursePageSwitcher = () => {
 
 function App() {
   const navigate = useNavigate();
+  useEffect(() => { trackVisitor(); }, []);
 const openJobs = () => navigate("/jobs");
 
   return (
@@ -172,9 +176,13 @@ const openJobs = () => navigate("/jobs");
 </Route>
         <Route path="/reviews" element={<ReviewsPage />} />
 
-        <Route path="/openings" element={<Openings />} />
+        {/* Openings page is OFF for now. To turn it on again use: <Route path="/openings" element={<Openings />} /> */}
+<Route path="/openings" element={<Navigate to="/jobs" replace />} />
 
         <Route path="/jobs" element={<Jobs />} />               // /openings wale Route ke neeche
+
+        <Route path="/jobs/manage" element={<PrivateRoute><JobsManage /></PrivateRoute>} />
+<Route path="/jobs/:id" element={<Jobs />} />
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

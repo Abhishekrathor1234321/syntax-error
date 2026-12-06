@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { jobsApi, loggedIn } from "../lib/jobsApi";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { jobsApi, loggedIn, trackVisitor, fmtCount } from "../lib/jobsApi";
 import "./Jobs.css";
+
+// Instant alerts are switched off for now. Set this to true to show the link again (the code is kept).
+const ALERTS_ENABLED = false;
 
 const TYPES = ["Internship", "Full-time", "Part-time"];
 const MODES = ["Remote", "Hybrid", "On-site"];
@@ -10,7 +13,7 @@ const BRANCHES = ["CSE", "IT", "ECE", "EEE", "Mechanical", "Civil", "AI/ML", "Da
 const YEARS = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
 const STAGES = ["Saved", "Applied", "Assessment", "Interview", "Selected", "Rejected"];
 const DATES = [["", "Any time"], ["today", "Today"], ["yesterday", "Yesterday"], ["7d", "Last 7 days"], ["30d", "Last 30 days"], ["custom", "Custom"]];
-const VIEWS = [["all", "All jobs", "🌐"], ["me", "My Profile", "🧑‍🏫"], ["closing", "Closing soon", "⏳"], ["remote", "Remote", "🏡"], ["trending", "Trending", "🔥"], ["saved", "Saved", "⭐"], ["applied", "Applied", "📨"]];
+const VIEWS = [["all", "All jobs", "🌐"], ["me", "For me", "🎯"], ["closing", "Closing soon", "⏳"], ["remote", "Remote", "🏡"], ["trending", "Trending", "🔥"], ["saved", "Saved", "⭐"], ["applied", "Applied", "📨"]];
 const EMPTY = { q: "", batch: "", degree: "", branch: "", type: "", workMode: "", location: "", company: "", role: "", minSalary: "", date: "", from: "", to: "", sort: "newest" };
 
 const fmt = (d) => new Date(d).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
@@ -66,23 +69,24 @@ function ProfileModal({ initial, onSave, onClose }) {
   );
 }
 
-function JobCard({ j, st = {}, A, i = 0 }) {
-  const [open, setOpen] = useState(false);
-  const [det, setDet] = useState(null);
+function JobCard({ j, st = {}, A, i = 0, full = null, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const [det, setDet] = useState(full);
   const [sim, setSim] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const e = j.eligibility || {};
   const m = j.match;
   const closed = j.effectiveStatus === "Expired";
   const hue = [...j.company].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
-  const toggle = async () => {
-    const o = !open;
-    setOpen(o);
-    if (o && !det) {
-      jobsApi.one(j._id).then((d) => d.success && setDet(d.job)).catch(() => {});
-      jobsApi.similar(j._id).then((d) => d.success && setSim(d.jobs)).catch(() => {});
-      if (loggedIn()) jobsApi.viewed(j._id).catch(() => {});
-    }
+  const loadDetails = () => {
+    if (loaded) return;
+    setLoaded(true);
+    if (!det) jobsApi.one(j._id).then((d) => d.success && setDet(d.job)).catch(() => {});
+    jobsApi.similar(j._id).then((d) => d.success && setSim(d.jobs)).catch(() => {});
+    if (loggedIn()) jobsApi.viewed(j._id).catch(() => {});
   };
+  const toggle = () => { const o = !open; setOpen(o); if (o) loadDetails(); };
+  useEffect(() => { if (defaultOpen) loadDetails(); /* eslint-disable-next-line */ }, []);
   const chips = [...(e.batches || []), ...(e.degrees || []), ...(e.branches || [])];
   return (
     <article id={`job-${j._id}`} className={`jb-card t-${j.type} ${m?.eligible ? "elig" : ""} ${closed ? "closed" : ""}`} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
@@ -161,7 +165,11 @@ export default function Jobs() {
   const [mine, setMine] = useState({});
   const [facets, setFacets] = useState({});
   const [toast, setToast] = useState("");
-  const [pinned, setPinned] = useState(null);
+  const { id: sharedId } = useParams(); // /jobs/<id> = one shared job
+  const [one, setOne] = useState({ job: null, loading: !!sharedId, err: false });
+  const [staff, setStaff] = useState(null); // "admin" | "manager" | null
+  const [visitors, setVisitors] = useState(null);
+  useEffect(() => { trackVisitor().then((n) => n != null && setVisitors(n)); }, []);
   const [theme, setTheme] = useState(() => localStorage.getItem("se_jobs_theme") || "light");
   useEffect(() => { localStorage.setItem("se_jobs_theme", theme); }, [theme]);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
@@ -179,11 +187,24 @@ export default function Jobs() {
     }).catch(() => {});
   }, [authed]);
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), 2500); return () => clearTimeout(t); } }, [toast]);
-  // shared link: /jobs?job=<id> shows that job first
+  // old shared links (/jobs?job=<id>) are sent to the new single-job page
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("job");
-    if (id) jobsApi.one(id).then((d) => d.success && setPinned(d.job)).catch(() => {});
+    const old = new URLSearchParams(window.location.search).get("job");
+    if (old && !sharedId) navigate(`/jobs/${old}`, { replace: true });
+    // eslint-disable-next-line
   }, []);
+  // single shared job
+  useEffect(() => {
+    if (!sharedId) return;
+    setOne({ job: null, loading: true, err: false });
+    const pp = profile ? { pBatch: profile.passingYear, pDegree: profile.degree, pBranch: profile.branch, pSkills: (profile.skills || []).join(",") } : {};
+    jobsApi.one(sharedId, pp)
+      .then((d) => setOne({ job: d.success ? d.job : null, loading: false, err: !d.success }))
+      .catch(() => setOne({ job: null, loading: false, err: true }));
+    // eslint-disable-next-line
+  }, [sharedId]);
+  // Dashboard button is only for the owner and added job managers
+  useEffect(() => { if (authed) jobsApi.staffMe().then((d) => d.success && setStaff(d.role)).catch(() => {}); }, [authed]);
 
   const params = useMemo(() => {
     const p = { ...f };
@@ -209,11 +230,12 @@ export default function Jobs() {
     } catch { setErr("Could not load jobs. Please try again."); } finally { setLoading(false); }
   };
   useEffect(() => {
+    if (sharedId) return;
     if (view === "me" && !profile) { setShowProfile(true); setView("all"); return; }
     const t = setTimeout(() => load(1), 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line
-  }, [params, view]);
+  }, [params, view, sharedId]);
 
   const saveProfile = (p) => {
     localStorage.setItem("se_job_profile", JSON.stringify(p));
@@ -234,14 +256,39 @@ export default function Jobs() {
     report: async (j, reason) => { if (need()) return; const d = await jobsApi.report(j._id, reason).catch(() => null); setToast(d?.message || "Could not send report"); },
     company: (c) => { setView("all"); setF((s) => ({ ...s, company: c })); setShowF(true); window.scrollTo({ top: 0, behavior: "smooth" }); },
     share: async (j) => {
-      const url = `${window.location.origin}/jobs?job=${j._id}`;
+      const url = `${window.location.origin}/jobs/${j._id}`; // opens only this job
       try {
         if (navigator.share) return await navigator.share({ title: j.title, text: `${j.title} at ${j.company} on Syntax Error`, url });
         await navigator.clipboard.writeText(url); setToast("Link copied");
       } catch { /* share sheet closed */ }
     },
   };
-  const list = pinned && !jobs.some((j) => j._id === pinned._id) ? [pinned, ...jobs] : jobs;
+  const list = jobs;
+
+  if (sharedId) {
+    return (
+      <div className="jb-wrap" data-theme={theme}>
+        <div className="jb-one">
+          <div className="jb-onebar">
+            <Link className="jb-btn" to="/jobs">← All jobs</Link>
+            <button className="jb-theme" role="switch" aria-checked={theme === "dark"} aria-label="Switch light or dark mode" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+              <i /><span>☀️</span><span>🌙</span>
+            </button>
+          </div>
+          {one.loading && <div className="jb-skel" />}
+          {one.err && <div className="jb-empty">This job is not available any more.<br /><br /><Link className="jb-btn lime" to="/jobs">Browse all jobs</Link></div>}
+          {one.job && <JobCard j={one.job} full={one.job} defaultOpen st={mine[one.job._id]} A={A} />}
+          {one.job && (
+            <div className="jb-cta">
+              <div><b>Looking for more openings?</b><div className="jb-small">Filter by batch, degree, branch and date.</div></div>
+              <Link className="jb-btn lime" to="/jobs">Browse all jobs →</Link>
+            </div>
+          )}
+        </div>
+        {toast && <div className="jb-toast" role="status">{toast}</div>}
+      </div>
+    );
+  }
 
   const activeCount = Object.entries(f).filter(([k, v]) => v && k !== "sort").length;
   const pick = (key, val) => setF((x) => ({ ...x, [key]: x[key] === val ? "" : val }));
@@ -316,6 +363,7 @@ export default function Jobs() {
               <button className="jb-theme" role="switch" aria-checked={theme === "dark"} aria-label="Switch light or dark mode" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
                 <i /><span>☀️</span><span>🌙</span>
               </button>
+              {staff && <Link className="jb-btn lime" to="/jobs/manage">🛠 Dashboard</Link>}
               <button className="jb-btn" onClick={() => setShowProfile(true)}>{profile ? "Update profile" : "Create profile"}</button>
             </div>
           </div>
@@ -327,7 +375,8 @@ export default function Jobs() {
               <p>Filter by batch, degree and branch. Every job shows its status and when it was last verified.</p>
             </div>
             <div className="jb-hbtns">
-              <Link className="jb-btn" to="/openings">🔔 Instant alerts</Link>
+              {ALERTS_ENABLED && <Link className="jb-btn" to="/openings">🔔 Instant alerts</Link>}
+              <div className="jb-vis" title="Unique visitors"><span className="dot" /><span></span><b>{visitors === null ? "…" : fmtCount(visitors)}</b><small>visitors</small></div>
               <button className="jb-btn lime" onClick={() => (profile ? setView("me") : setShowProfile(true))}>{profile ? "See my matches" : "Create profile"}</button>
             </div>
           </section>

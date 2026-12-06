@@ -3,6 +3,10 @@ const Job = require("../Models/Job");
 const StudentProfile = require("../Models/StudentProfile");
 const JobTracker = require("../Models/JobTracker");
 const JobReport = require("../Models/JobReport");
+const Visitor = require("../Models/Visitor");
+const JobManager = require("../Models/JobManager");
+const { roleOf } = require("../Middlewares/JobsStaff");
+const { parseJobs } = require("../Services/jobParser");
 
 // ---------- helpers ----------
 // req.userId is set by the withUserId middleware in JobRoutes.js (JWT id, or looked up by email)
@@ -497,4 +501,105 @@ exports.duplicates = async (req, res) => {
     { $match: { count: { $gt: 1 } } },
   ]);
   res.json({ success: true, groups });
+};
+
+// ---------- ADMIN: bulk posting (one pasted message -> many jobs) ----------
+const linkKeyOf = (u) => require("crypto").createHash("md5").update(Job.normalizeLink(u)).digest("hex");
+
+// Step 1: split the message and return a preview. Nothing is saved here.
+exports.parse = async (req, res) => {
+  try {
+    const text = String(req.body.text || "").slice(0, 400000);
+    if (text.trim().length < 20) return res.status(400).json({ success: false, message: "Paste the message first" });
+    const out = parseJobs(text);
+    const keys = out.jobs.map((j) => (j.applyLink ? linkKeyOf(j.applyLink) : null));
+    const found = await Job.find({ linkKey: { $in: keys.filter(Boolean) } }).select("linkKey title company").lean();
+    const known = new Map(found.map((f) => [f.linkKey, f]));
+    const seen = new Set();
+    out.jobs.forEach((j, i) => {
+      const k = keys[i];
+      if (k && known.has(k)) { j.existing = { title: known.get(k).title, company: known.get(k).company }; j.warnings.push("Already posted"); }
+      else if (k && seen.has(k)) { j.dup = true; j.warnings.push("Repeated in this message"); }
+      if (k) seen.add(k);
+    });
+    res.json({ success: true, ...out });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ success: false, message: "Could not read the message" });
+  }
+};
+
+// Step 2: save the jobs the admin approved (the page sends them 10 at a time). Existing apply links are skipped.
+exports.bulk = async (req, res) => {
+  try {
+    const items = Array.isArray(req.body.jobs) ? req.body.jobs.slice(0, 25) : [];
+    const result = { created: 0, skipped: [], failed: [] };
+    for (const it of items) {
+      const data = cleanJob(it);
+      if (!data.company) data.company = "Not mentioned";
+      if (!data.title) data.title = `Openings at ${data.company}`;
+      if (!httpUrl(data.applyLink)) { result.failed.push({ title: data.title, reason: "No valid apply link" }); continue; }
+      if (await Job.exists({ linkKey: linkKeyOf(data.applyLink) })) { result.skipped.push({ title: data.title, reason: "Already posted" }); continue; }
+      try { await new Job({ ...data, createdBy: uid(req) }).save(); result.created++; }
+      catch (e) { result.failed.push({ title: data.title, reason: String(e.message).slice(0, 80) }); }
+    }
+    res.json({ success: true, ...result });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ success: false, message: "Could not save jobs" });
+  }
+};
+
+// ---------- PUBLIC: unique visitor counter ----------
+exports.visitorHit = async (req, res) => {
+  try {
+    const vid = String((req.body && req.body.vid) || "");
+    if (/^[A-Za-z0-9-]{16,64}$/.test(vid)) {
+      try { await Visitor.updateOne({ vid }, { $setOnInsert: { vid } }, { upsert: true }); }
+      catch (e) { if (e.code !== 11000) throw e; } // two tabs at once: already counted
+    }
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, count: await Visitor.countDocuments() });
+  } catch (e) {
+    res.status(500).json({ success: false });
+  }
+};
+
+exports.visitorCount = async (req, res) => {
+  try {
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, count: await Visitor.countDocuments() });
+  } catch (e) {
+    res.status(500).json({ success: false });
+  }
+};
+
+// ---------- Jobs team access ----------
+// Any logged-in user can ask "what is my role?" (the Jobs page uses it to show or hide the Dashboard button)
+exports.staffMe = async (req, res) => {
+  try { res.json({ success: true, role: await roleOf(req) }); }
+  catch (e) { res.status(500).json({ success: false }); }
+};
+
+// Owner admin only
+exports.managersList = async (req, res) => {
+  const managers = await JobManager.find().sort({ createdAt: -1 }).lean();
+  res.json({ success: true, managers });
+};
+
+exports.managersAdd = async (req, res) => {
+  try {
+    const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ success: false, message: "Enter a valid email" });
+    const manager = await JobManager.findOneAndUpdate({ email }, { email, addedBy: String((req.user && req.user.email) || "") }, { new: true, upsert: true, setDefaultsOnInsert: true });
+    res.json({ success: true, manager });
+  } catch (e) {
+    res.status(500).json({ success: false, message: "Could not add" });
+  }
+};
+
+exports.managersRemove = async (req, res) => {
+  if (!isId(req.params.mid)) return res.status(404).json({ success: false });
+  await JobManager.findByIdAndDelete(req.params.mid);
+  res.json({ success: true });
 };
