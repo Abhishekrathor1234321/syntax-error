@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./ReviewsPage.css";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -85,6 +86,40 @@ const keep = (arr, key) => (HIDE_EMPTY ? arr.filter((x) => x[key]) : arr);
 const livePlacements = keep(PLACEMENTS, "link");
 const liveReviews = keep(REVIEWS, "link");
 const liveShots = keep(SCREENSHOTS, "src");
+
+/* ───────────────────── Live DSA promo card ───────────────────── */
+function BootcampPromo() {
+  return (
+    <aside className="bp-card" aria-label="Live DSA Bootcamp">
+      <div className="bp-glow" aria-hidden="true" />
+
+      <span className="bp-badge">
+        <span className="bp-dot" /> LIVE BOOTCAMP
+      </span>
+
+      <h3 className="bp-title">Join our Upcoming Live DSA Bootcamp</h3>
+    
+
+      {/* <ul className="bp-list">
+        <li>🎥 Daily live class @ 9:00 PM IST</li>
+        <li>💻 Java / Python / C++ support</li>
+        <li>🏆 MAANG &amp; product-based prep</li>
+      </ul> */}
+
+      <div className="bp-price">
+        <span className="bp-now">₹699</span>
+        <span className="bp-old">₹2999</span>
+        <span className="bp-off">80% OFF</span>
+      </div>
+
+      <Link to="/live-dsa" className="bp-btn">
+        Check details <span aria-hidden="true">→</span>
+      </Link>
+
+      <p className="bp-note">⚡ Limited seats</p>
+    </aside>
+  );
+}
 
 /* ───────────────────── video theater (player + list) ───────────────────── */
 function Theater({ items, tone }) {
@@ -235,7 +270,14 @@ function ReviewsPage() {
           <h2>Course reviews</h2>
           <p>Honest feedback from students of our courses.</p>
         </div>
-        <Theater items={liveReviews} tone="blue" />
+        <div className="rv-split">
+          <div className="rv-split-main">
+            <Theater items={liveReviews} tone="blue" />
+          </div>
+          <div className="rv-split-side">
+            <BootcampPromo />
+          </div>
+        </div>
       </section>
 
       <section id="screenshots" className="rv-section">

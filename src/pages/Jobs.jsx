@@ -307,12 +307,15 @@ export default function Jobs() {
         <aside className={`jb-side ${showF ? "open" : ""}`}>
           <div className="jb-side-head"><b>Menu</b><button className="jb-x" onClick={() => setShowF(false)} aria-label="Close menu">✕</button></div>
           <div className="jb-lab">Job search</div>
-          <nav className="jb-nav">
+                 <nav className="jb-nav">
             {VIEWS.map(([k, l, ic]) => (
               <button key={k} className={view === k ? "act" : ""} onClick={() => { setView(k); setShowF(false); }}>
                 <span>{ic}</span>{l}{counts[k] > 0 && <em className="jb-count">{counts[k]}</em>}
               </button>
             ))}
+            <button onClick={() => navigate("/company-resources")}>
+              <span>📚</span>Company-wise Resources
+            </button>
           </nav>
           <div className="jb-lab">Profile</div>
           <div className="jb-pcard">

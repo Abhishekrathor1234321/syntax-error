@@ -68,6 +68,7 @@ import LiveDSA from "./components/Page/LiveDSA/LiveDSA";
 
 import SessionExpiredModal from './components/SessionExpiredModal';
 
+import CompanyResources from "./components/CompanyResources";
 
 import ReviewsPage from "./components/ReviewsPage";
 
@@ -183,6 +184,8 @@ const openJobs = () => navigate("/jobs");
 
         <Route path="/jobs/manage" element={<PrivateRoute><JobsManage /></PrivateRoute>} />
 <Route path="/jobs/:id" element={<Jobs />} />
+
+<Route path="/company-resources" element={<CompanyResources />} />
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

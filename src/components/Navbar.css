@@ -209,7 +209,6 @@
   overflow: visible;
 
   transition:
-    transform 0.2s ease,
     box-shadow 0.2s ease,
     filter 0.2s ease;
 }
@@ -234,7 +233,6 @@
 
   transform: skewX(-20deg);
 
-  animation: tcsNqtShine 3.5s infinite;
 }
 
 @keyframes tcsNqtShine {
@@ -248,11 +246,9 @@
   }
 }
 
-/* Hover */
+/* Hover (floating effect hata diya) */
 .tcs-nqt-nav-link:hover {
   color: #ffffff !important;
-
-  transform: translateY(-2px) scale(1.02);
 
   filter: brightness(1.12);
 
@@ -299,7 +295,6 @@
 
   z-index: 5;
 
-  animation: tcsNewPulse 2s ease-in-out infinite;
 }
 
 @keyframes tcsNewPulse {
@@ -311,4 +306,20 @@
   50% {
     transform: scale(1.08);
   }
+}
+
+
+/* TCS NQT: har tarah ka floating/moving effect band */
+.tcs-nqt-nav-link,
+.tcs-nqt-nav-link:hover,
+.tcs-nqt-nav-link:focus,
+.tcs-nqt-nav-link:active,
+.tcs-nqt-text,
+.tcs-nqt-badge {
+  animation: none !important;
+  transform: none !important;
+}
+
+.tcs-nqt-nav-link::before {
+  display: none !important;
 }

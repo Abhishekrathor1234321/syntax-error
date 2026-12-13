@@ -112,7 +112,7 @@ const LiveDSA = () => {
           </p>
 
           <div className="ld-date-strip">
-            <div className="ld-date-item">📅 Starts from 20 November 2026</div>
+            <div className="ld-date-item">📅 Starts from 15 January 2027</div>
             <div className="ld-date-item">🕘 Daily @ 9:00 PM IST</div>
             <div className="ld-date-item">⏱ 2–3 hrs/class</div>
           </div>
@@ -192,7 +192,7 @@ const LiveDSA = () => {
           </div>
 
           <div className="ld-desc-info">
-            <div className="ld-desc-info-item"><span>📅 Start Date</span><span>  20 November, 2026</span></div>
+            <div className="ld-desc-info-item"><span>📅 Start Date</span><span>  15 January 2027</span></div>
             <div className="ld-desc-info-item"><span>🕘 Class Time</span><span>Every Day @ 9 PM IST</span></div>
             <div className="ld-desc-info-item"><span>💻 Languages</span><span>Java, Python, C++</span></div>
             <div className="ld-desc-info-item"><span>🌐 Taught In</span><span>English (Beginner-friendly)</span></div>
@@ -317,37 +317,56 @@ const LiveDSA = () => {
           </div>
         </div>
 
-        {/* Placement 1 */}
-        <div className="ld-placement-card">
-          <div className="ld-video-wrapper" style={{ borderRadius: "16px 16px 0 0" }}>
-            <iframe
-              src="https://www.youtube.com/embed/bBLzXF8Yuqk"
-              title="Cracked Product Based Company"
-              allowFullScreen
-            ></iframe>
-          </div>
-          <div className="ld-placement-meta">
-            <strong>Cracked a Product-Based Company 🎉</strong>
-            <p>A student shares their journey from joining the bootcamp to landing an offer at a top product-based company.</p>
-            <span className="ld-placement-tag">🏆 PLACEMENT SUCCESS</span>
-          </div>
-        </div>
+     
+  {/* Placement 1 */}
+<div className="ld-placement-card">
+  <div className="ld-video-wrapper" style={{ borderRadius: "16px 16px 0 0" }}>
+    <iframe
+      src="https://www.youtube.com/embed/bBLzXF8Yuqk"
+      title="Cracked Product Based Company"
+      allowFullScreen
+    ></iframe>
+  </div>
+  <div className="ld-placement-meta">
+    <strong>Cracked a Product-Based Company 🎉</strong>
+    <p>A student shares their journey from joining the bootcamp to landing an offer at a top product-based company.</p>
+    <span className="ld-placement-tag">🏆 PLACEMENT SUCCESS</span>
+  </div>
+</div>
 
-        {/* Placement 2 */}
-        <div className="ld-placement-card">
-          <div className="ld-video-wrapper" style={{ borderRadius: "16px 16px 0 0" }}>
-            <iframe
-              src="https://www.youtube.com/embed/VL4z-7CrT-I"
-              title="Pawan Raj Salary Hike Success"
-              allowFullScreen
-            ></iframe>
-          </div>
-          <div className="ld-placement-meta">
-            <strong>Pawan Raj Got 100% Salary Hike 🎉</strong>
-            <p>Pawan Raj achieved a 100% salary hike by switching from Capgemini to HCLTech.</p>
-            <span className="ld-placement-tag">🏆 PLACEMENT SUCCESS</span>
-          </div>
-        </div>
+{/* Placement 2 */}
+<div className="ld-placement-card">
+  <div className="ld-video-wrapper" style={{ borderRadius: "16px 16px 0 0" }}>
+    <iframe
+      src="https://www.youtube.com/embed/_Rec1DdEkmY"
+      title="Vamsi Priya - Cracked a KPIT Technology Company"
+      allowFullScreen
+    ></iframe>
+  </div>
+  <div className="ld-placement-meta">
+    <strong>Vamsi Priya Cracked KPIT Technology 🎉</strong>
+    <p>Vamsi Priya shares how the bootcamp helped her crack an offer at KPIT Technology.</p>
+    <span className="ld-placement-tag">🏆 PLACEMENT SUCCESS</span>
+  </div>
+</div>
+
+{/* Placement 3 */}
+<div className="ld-placement-card">
+  <div className="ld-video-wrapper" style={{ borderRadius: "16px 16px 0 0" }}>
+    <iframe
+      src="https://www.youtube.com/embed/VL4z-7CrT-I"
+      title="Pawan Raj Salary Hike Success"
+      allowFullScreen
+    ></iframe>
+  </div>
+  <div className="ld-placement-meta">
+    <strong>Pawan Raj Got 100% Salary Hike 🎉</strong>
+    <p>Pawan Raj achieved a 100% salary hike by switching from Capgemini to HCLTech.</p>
+    <span className="ld-placement-tag">🏆 PLACEMENT SUCCESS</span>
+  </div>
+</div>
+
+
       </section>
 
       {/* STEPS */}
