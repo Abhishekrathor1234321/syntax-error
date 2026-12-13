@@ -323,3 +323,69 @@
 .tcs-nqt-nav-link::before {
   display: none !important;
 }
+
+
+/* =====================================================
+   RESOURCES DROPDOWN (Interview Notes / Company-wise)
+   ===================================================== */
+
+.res-dd { position: relative; }
+
+.res-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.res-trigger-m { width: 100%; justify-content: space-between; text-align: left; }
+
+.res-chev { width: 14px; height: 14px; transition: transform 0.2s ease; }
+.res-chev.open { transform: rotate(180deg); }
+
+/* Desktop popup */
+.res-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 240px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  z-index: 60;
+}
+
+.res-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.res-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.res-item.active { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.res-ic { font-size: 16px; }
+
+/* Mobile inline list */
+.res-sub {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 2px 14px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+}

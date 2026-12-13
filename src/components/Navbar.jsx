@@ -1,24 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const navLinks = [
-   { label: "Live DSA", path: "/live-dsa" },
+  { label: "Live DSA", path: "/live-dsa" },
   { label: "Home", path: "/" },
-  { label: "Notes", path: "/notes" },
+
+  // Resources dropdown (pehle "Notes" tha)
+  {
+    label: "Resources",
+    dropdown: [
+      { label: "Interview Notes", path: "/notes", icon: "📝" },
+      { label: "Company-wise Resources", path: "/company-resources", icon: "📚" },
+    ],
+  },
+
   { label: "Roadmap", path: "/roadmap" },
   { label: "Practice", path: "/Practice" },
   { label: "Courses", path: "/courses" },
 
-   // TCS NQT Prep
+  // TCS NQT Prep
   {
     label: "TCS NQT",
     path: "/tcs-prep",
     highlight: true,
   },
-   { label: "Reviews", path: "/reviews" },
+  { label: "Reviews", path: "/reviews" },
 ];
 
 const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb83otN1SWsvTKibxi1d";
@@ -26,15 +35,33 @@ const ADMIN_EMAIL = "abhishekrathor7447@gmail.com";
 
 function Navbar({ showJobsPopup, setShowJobsPopup }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resOpen, setResOpen] = useState(false); // desktop dropdown
+  const [mobileResOpen, setMobileResOpen] = useState(false); // mobile dropdown
   const [user, setUser] = useState(localStorage.getItem("user"));
   const [userEmail, setUserEmail] = useState(localStorage.getItem("email"));
   const location = useLocation();
   const navigate = useNavigate();
+  const resRef = useRef(null);
 
   useEffect(() => {
     setUser(localStorage.getItem("user"));
     setUserEmail(localStorage.getItem("email"));
+    setResOpen(false);
   }, [location.pathname]);
+
+  // dropdown ke bahar click karne par band ho jaye
+  useEffect(() => {
+    const onDown = (e) => {
+      if (resRef.current && !resRef.current.contains(e.target)) setResOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setResOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -58,33 +85,82 @@ function Navbar({ showJobsPopup, setShowJobsPopup }) {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-3">
-         {navLinks.map((link) => (
-  <Link
-    key={link.label}
-    to={link.path}
-    className={`px-4 py-2 text-sm rounded-md ${
-      link.highlight
-        ? "tcs-nqt-nav-link"
-        : location.pathname === link.path
-          ? "bg-blue-500/20 text-blue-400"
-          : "text-gray-400 hover:text-white"
-    }`}
-  >
-    {link.highlight ? (
-      <>
-        <span className="tcs-nqt-text">
-          TCS NQT
-        </span>
+            {navLinks.map((link) => {
+              /* ---- Resources dropdown ---- */
+              if (link.dropdown) {
+                const active = link.dropdown.some((d) => d.path === location.pathname);
+                return (
+                  <div key={link.label} className="res-dd" ref={resRef}>
+                    <button
+                      type="button"
+                      onClick={() => setResOpen((o) => !o)}
+                      aria-haspopup="menu"
+                      aria-expanded={resOpen}
+                      className={`res-trigger px-4 py-2 text-sm rounded-md ${
+                        active || resOpen
+                          ? "bg-blue-500/20 text-blue-400"
+                          : "text-gray-400 hover:text-white"
+                      }`}
+                    >
+                      {link.label}
+                      <ChevronDown className={`res-chev ${resOpen ? "open" : ""}`} />
+                    </button>
 
-        <span className="tcs-nqt-badge">
-          NEW
-        </span>
-      </>
-    ) : (
-      link.label
-    )}
-  </Link>
-))}
+                    <AnimatePresence>
+                      {resOpen && (
+                        <motion.div
+                          className="res-menu"
+                          role="menu"
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.15 }}
+                        >
+                          {link.dropdown.map((d) => (
+                            <Link
+                              key={d.path}
+                              to={d.path}
+                              role="menuitem"
+                              onClick={() => setResOpen(false)}
+                              className={`res-item ${
+                                location.pathname === d.path ? "active" : ""
+                              }`}
+                            >
+                              <span className="res-ic">{d.icon}</span>
+                              {d.label}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
+              /* ---- normal links ---- */
+              return (
+                <Link
+                  key={link.label}
+                  to={link.path}
+                  className={`px-4 py-2 text-sm rounded-md ${
+                    link.highlight
+                      ? "tcs-nqt-nav-link"
+                      : location.pathname === link.path
+                        ? "bg-blue-500/20 text-blue-400"
+                        : "text-gray-400 hover:text-white"
+                  }`}
+                >
+                  {link.highlight ? (
+                    <>
+                      <span className="tcs-nqt-text">TCS NQT</span>
+                      <span className="tcs-nqt-badge">NEW</span>
+                    </>
+                  ) : (
+                    link.label
+                  )}
+                </Link>
+              );
+            })}
 
             {user ? (
               <>
@@ -170,34 +246,82 @@ function Navbar({ showJobsPopup, setShowJobsPopup }) {
               className="md:hidden border-t bg-black"
             >
               <div className="flex flex-col p-4 gap-2">
-             {navLinks.map((link) => (
-  <Link
-    key={link.label}
-    to={link.path}
-    onClick={() => setMobileOpen(false)}
-    className={`px-4 py-2 text-sm rounded-md ${
-      link.highlight
-        ? "tcs-nqt-nav-link"
-        : location.pathname === link.path
-          ? "bg-blue-500/20 text-blue-400"
-          : "text-gray-400 hover:text-white"
-    }`}
-  >
-    {link.highlight ? (
-      <>
-        <span className="tcs-nqt-text">
-          TCS NQT
-        </span>
+                {navLinks.map((link) => {
+                  /* ---- Resources dropdown (mobile) ---- */
+                  if (link.dropdown) {
+                    const active = link.dropdown.some((d) => d.path === location.pathname);
+                    return (
+                      <div key={link.label}>
+                        <button
+                          type="button"
+                          onClick={() => setMobileResOpen((o) => !o)}
+                          aria-expanded={mobileResOpen}
+                          className={`res-trigger res-trigger-m px-4 py-2 text-sm rounded-md ${
+                            active || mobileResOpen
+                              ? "bg-blue-500/20 text-blue-400"
+                              : "text-gray-400 hover:text-white"
+                          }`}
+                        >
+                          {link.label}
+                          <ChevronDown className={`res-chev ${mobileResOpen ? "open" : ""}`} />
+                        </button>
 
-        <span className="tcs-nqt-badge">
-          NEW
-        </span>
-      </>
-    ) : (
-      link.label
-    )}
-  </Link>
-))}
+                        <AnimatePresence>
+                          {mobileResOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="res-sub"
+                            >
+                              {link.dropdown.map((d) => (
+                                <Link
+                                  key={d.path}
+                                  to={d.path}
+                                  onClick={() => {
+                                    setMobileOpen(false);
+                                    setMobileResOpen(false);
+                                  }}
+                                  className={`res-item ${
+                                    location.pathname === d.path ? "active" : ""
+                                  }`}
+                                >
+                                  <span className="res-ic">{d.icon}</span>
+                                  {d.label}
+                                </Link>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  }
+
+                  /* ---- normal links ---- */
+                  return (
+                    <Link
+                      key={link.label}
+                      to={link.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={`px-4 py-2 text-sm rounded-md ${
+                        link.highlight
+                          ? "tcs-nqt-nav-link"
+                          : location.pathname === link.path
+                            ? "bg-blue-500/20 text-blue-400"
+                            : "text-gray-400 hover:text-white"
+                      }`}
+                    >
+                      {link.highlight ? (
+                        <>
+                          <span className="tcs-nqt-text">TCS NQT</span>
+                          <span className="tcs-nqt-badge">NEW</span>
+                        </>
+                      ) : (
+                        link.label
+                      )}
+                    </Link>
+                  );
+                })}
 
                 {user ? (
                   <div className="flex flex-col gap-2">
