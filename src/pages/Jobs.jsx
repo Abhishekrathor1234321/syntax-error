@@ -379,7 +379,7 @@ export default function Jobs() {
             </div>
             <div className="jb-hbtns">
               {ALERTS_ENABLED && <Link className="jb-btn" to="/openings">🔔 Instant alerts</Link>}
-              <div className="jb-vis" title="Unique visitors"><span className="dot" /><span></span><b>{visitors === null ? "…" : fmtCount(visitors)}</b><small>visitors</small></div>
+              <div className="jb-vis" title="Unique visitors"><span className="dot" /><span></span><b>{visitors === null ? "…" : Number(visitors).toLocaleString("en-IN")}</b><small>visitors</small></div>
               <button className="jb-btn lime" onClick={() => (profile ? setView("me") : setShowProfile(true))}>{profile ? "See my matches" : "Create profile"}</button>
             </div>
           </section>
