@@ -112,7 +112,7 @@ function CompanyResources() {
       <div className="cr-wrap">
         {/* top bar */}
         <div className="cr-top">
-          <Link to="/dashboard" className="cr-back">← Back</Link>
+        <Link to="/jobs" className="cr-back">← Back to jobs</Link>
 
           <div className="cr-toggle" role="group" aria-label="Theme">
             <button
