@@ -438,7 +438,7 @@ const LiveDSA = () => {
       <div className="ld-cta">
         <div className="ld-cta-card">
           <h2>Ready to Crack Your<br />Dream Interview?</h2>
-          <p>Join the 30-Day Live DSA Bootcamp starting 20 November. Limited seats — secure yours now.</p>
+          <p>Join the 30-Day Live DSA Bootcamp starting 15 January 2027. Limited seats — secure yours now.</p>
           <span className="ld-cta-label">LIMITED TIME PRICE</span>
           <div className="ld-cta-price">₹699</div>
           <a href={ENROLL_LINK} target="_blank" rel="noreferrer" className="ld-cta-btn">Enroll Now →</a>
