@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { API_BASE } from '../../../config';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap');
@@ -197,7 +198,7 @@ export default function Projects() {
   const [type, value] = path.split('/');
 
   useEffect(() => {
-fetch('https://आपका-backend-address/api/projects')
+fetch(`${API_BASE.replace(/\/(api)?\/?$/, '')}/api/projects`)
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { setAll(d); setStatus(d.length ? '' : 'No projects yet. Run the seed script.'); })
       .catch(() => setStatus('Could not load projects. Check that the server is running.'));
