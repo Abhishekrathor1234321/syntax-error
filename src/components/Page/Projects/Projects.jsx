@@ -197,7 +197,7 @@ export default function Projects() {
   const [type, value] = path.split('/');
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/projects`)
+fetch('https://आपका-backend-address/api/projects')
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { setAll(d); setStatus(d.length ? '' : 'No projects yet. Run the seed script.'); })
       .catch(() => setStatus('Could not load projects. Check that the server is running.'));
@@ -208,7 +208,7 @@ export default function Projects() {
   const fields = [...new Map(all.map(p => [p.fieldId, p])).values()];
   const tech = [...new Set(all.flatMap(p => p.tech))];
 
-  if (status) return <div className="se-projects"><style>{CSS}</style><p className="sec">{status}</p></div>;
+  if (status) return <div className="se-projects"><style>{CSS}</style><p className="sec" style={{ paddingTop: 130 }}>{status}</p></div>;
 
   if (type) {
     const items = all.filter(p =>
