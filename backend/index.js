@@ -73,6 +73,8 @@ app.use('/jobs', JobRouter);
 app.use('/tcs', TcsRouter);
 app.use('/coding', CodingRouter);
 
+app.use('/api/projects', require('./Routes/ProjectRouter'));
+
 // Start server only after MongoDB connection is ready
 const startServer = async () => {
     try {

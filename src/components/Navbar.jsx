@@ -12,8 +12,11 @@ const navLinks = [
   {
     label: "Resources",
     dropdown: [
+     { label: "Projects", path: "/projects" },
       { label: "Interview Notes", path: "/notes", icon: "" },
       { label: "Company-wise Resources", path: "/company-resources", icon: "" },
+      
+      
     ],
   },
 

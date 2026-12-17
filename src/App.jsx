@@ -72,6 +72,8 @@ import CompanyResources from "./components/CompanyResources";
 
 import ReviewsPage from "./components/ReviewsPage";
 
+import Projects from './components/Page/Projects/Projects';
+
 // ✅ Admin Route — sirf tumhara email personally
 const AdminRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -186,6 +188,8 @@ const openJobs = () => navigate("/jobs");
 <Route path="/jobs/:id" element={<Jobs />} />
 
 <Route path="/company-resources" element={<CompanyResources />} />
+
+<Route path="/projects/*" element={<Projects />} />
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

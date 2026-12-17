@@ -1,0 +1,19 @@
+.se-projects .ph{display:grid;grid-template-columns:minmax(220px,300px) 1fr minmax(300px,420px);align-items:center;gap:40px;max-width:1400px;margin:0 auto;padding:48px 32px}
+.se-projects .ph-art{position:relative}
+.se-projects .ph-art svg{width:100%;display:block}
+.se-projects .ph-paper{animation:ph-float 3s ease-in-out infinite}
+.se-projects .ph-toast{position:absolute;top:4px;right:-10px;background:#22c55e;color:#062b14;font-weight:800;padding:10px 16px;border-radius:30px;box-shadow:0 10px 30px #22c55e55;white-space:nowrap;animation:ph-float 3s ease-in-out infinite}
+.se-projects .ph-copy h1{font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.1;margin-bottom:18px;text-align:left}
+.se-projects .ph-copy p{color:var(--mute);font-size:1.1rem;max-width:52ch}
+.se-projects .ph-panel{background:#241c52;border:1px solid #4b3d99;border-radius:24px;padding:28px;box-shadow:0 30px 60px #0007}
+.se-projects .ph-panel h2{font-size:1.4rem;margin-bottom:16px}
+.se-projects .ph-panel input{width:100%;padding:18px 20px;border-radius:14px;border:2px solid #7c5cff;background:#fff;color:#15102e;font:inherit;outline:none}
+.se-projects .ph-panel input:focus{box-shadow:0 0 0 5px #7c5cff66}
+.se-projects .ph-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.se-projects .ph-quick button{background:transparent;color:var(--text);border:1px solid #5a4ab0;border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.se-projects .ph-quick button:hover,.se-projects .ph-quick button:focus-visible{background:#7c5cff}
+.se-projects .ph-results{max-height:220px;overflow-y:auto}
+.se-projects .ph-results .chips{justify-content:flex-start;padding:0;margin:16px 0 0}
+@keyframes ph-float{50%{transform:translateY(-8px)}}
+@media(max-width:1100px){.se-projects .ph{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.se-projects .ph-art{width:min(260px,80%)}.se-projects .ph-copy h1{text-align:center}.se-projects .ph-panel{width:min(520px,100%);text-align:left}}
+@media(prefers-reduced-motion:reduce){.se-projects .ph-paper,.se-projects .ph-toast{animation:none}}

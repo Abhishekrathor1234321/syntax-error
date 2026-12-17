@@ -1,0 +1,525 @@
+[
+ {
+  "order": 0,
+  "fieldId": 0,
+  "field": "AI & Agentic AI",
+  "icon": "🤖",
+  "color": "#ff6b81",
+  "name": "Deep RAG Engine",
+  "repo": "infiniflow/ragflow",
+  "tech": [
+   "RAG",
+   "Python",
+   "Docker",
+   "Elasticsearch"
+  ],
+  "idea": "Build a college-notes assistant with page citations.",
+  "about": "A system that lets you ask questions about your own documents, such as PDFs and Word files. It reads them, finds the relevant parts and answers with references, so you can check the source. Useful for company knowledge bases or study notes."
+ },
+ {
+  "order": 1,
+  "fieldId": 0,
+  "field": "AI & Agentic AI",
+  "icon": "🤖",
+  "color": "#ff6b81",
+  "name": "Deep Research Agent",
+  "repo": "langchain-ai/open_deep_research",
+  "tech": [
+   "LangGraph",
+   "LangChain",
+   "LLM",
+   "Web Search"
+  ],
+  "idea": "Add a fact-checking agent that scores each source.",
+  "about": "An AI research assistant. You give it a topic, it plans what to look up, searches the web and writes an organised report. It saves hours of reading many websites by hand."
+ },
+ {
+  "order": 2,
+  "fieldId": 0,
+  "field": "AI & Agentic AI",
+  "icon": "🤖",
+  "color": "#ff6b81",
+  "name": "Text-to-SQL Analytics",
+  "repo": "Canner/WrenAI",
+  "tech": [
+   "LLM",
+   "SQL",
+   "Semantic Layer",
+   "Docker"
+  ],
+  "idea": "Ask sales questions in Hinglish and get charts.",
+  "about": "Lets people get answers from a database without writing SQL. You ask a question such as \"Which product sold most last month?\" and it writes the query and shows the result, with charts."
+ },
+ {
+  "order": 3,
+  "fieldId": 0,
+  "field": "AI & Agentic AI",
+  "icon": "🤖",
+  "color": "#ff6b81",
+  "name": "Agentic AI App Platform",
+  "repo": "langgenius/dify",
+  "tech": [
+   "Agents",
+   "RAG",
+   "Workflows",
+   "Docker"
+  ],
+  "idea": "Create a support bot with human handoff.",
+  "about": "A platform for building AI apps such as chatbots and assistants. You connect an AI model, add your documents and design the steps on a visual screen, then use the app through an API or a web page."
+ },
+ {
+  "order": 4,
+  "fieldId": 1,
+  "field": "Full Stack",
+  "icon": "🧩",
+  "color": "#ffc857",
+  "name": "E-Commerce Microservices",
+  "repo": "GoogleCloudPlatform/microservices-demo",
+  "tech": [
+   "Microservices",
+   "gRPC",
+   "Kubernetes",
+   "Docker"
+  ],
+  "idea": "Add an AI shopping assistant service.",
+  "about": "A working online shop where users browse products, add them to a cart and order. Each job, such as payment or shipping, runs as a separate small service, so you can learn how large apps are split up."
+ },
+ {
+  "order": 5,
+  "fieldId": 1,
+  "field": "Full Stack",
+  "icon": "🧩",
+  "color": "#ffc857",
+  "name": "Spring Microservices Clinic",
+  "repo": "spring-petclinic/spring-petclinic-microservices",
+  "tech": [
+   "Java",
+   "Spring Boot",
+   "Spring Cloud",
+   "Docker"
+  ],
+  "idea": "Turn it into a hospital booking system.",
+  "about": "A management app for a pet clinic that keeps records of owners, pets, vets and visits. It shows how a Java application is built as several Spring Boot services that find and call each other."
+ },
+ {
+  "order": 6,
+  "fieldId": 1,
+  "field": "Full Stack",
+  "icon": "🧩",
+  "color": "#ffc857",
+  "name": "Event-Driven Online Store",
+  "repo": "dotnet/eShop",
+  "tech": [
+   ".NET",
+   "Microservices",
+   "RabbitMQ",
+   "PostgreSQL"
+  ],
+  "idea": "Add fraud checks to the order flow.",
+  "about": "An online store made by the .NET team as a learning reference. When an order is placed, services send messages to each other to update stock and payment, instead of waiting on one another."
+ },
+ {
+  "order": 7,
+  "fieldId": 1,
+  "field": "Full Stack",
+  "icon": "🧩",
+  "color": "#ffc857",
+  "name": "Mini Vercel Deployment Platform",
+  "repo": "coollabsio/coolify",
+  "tech": [
+   "PHP",
+   "Laravel",
+   "Docker",
+   "CI/CD"
+  ],
+  "idea": "Add AI that explains failed deploy logs.",
+  "about": "Your own version of services like Vercel or Heroku. Connect a Git repository and it builds and runs your website or app on your server, with databases and SSL certificates."
+ },
+ {
+  "order": 8,
+  "fieldId": 2,
+  "field": "Data Science & MLOps",
+  "icon": "📊",
+  "color": "#5ce1e6",
+  "name": "MLOps Lifecycle Platform",
+  "repo": "mlflow/mlflow",
+  "tech": [
+   "Python",
+   "Model Registry",
+   "Tracking",
+   "Docker"
+  ],
+  "idea": "Auto-retrain a model when data drifts.",
+  "about": "Helps teams keep their machine learning work organised. It records each training run and its results, stores model versions and helps put the best model into use."
+ },
+ {
+  "order": 9,
+  "fieldId": 2,
+  "field": "Data Science & MLOps",
+  "icon": "📊",
+  "color": "#5ce1e6",
+  "name": "Production ML Pipelines",
+  "repo": "zenml-io/zenml",
+  "tech": [
+   "Python",
+   "ML Pipelines",
+   "Kubernetes"
+  ],
+  "idea": "Ship a churn prediction pipeline.",
+  "about": "A framework that turns machine learning code into clear steps: load data, train, test and deploy. The same steps can run on your laptop or in the cloud, giving repeatable results."
+ },
+ {
+  "order": 10,
+  "fieldId": 2,
+  "field": "Data Science & MLOps",
+  "icon": "📊",
+  "color": "#5ce1e6",
+  "name": "Recommendation Engine",
+  "repo": "recommenders-team/recommenders",
+  "tech": [
+   "Python",
+   "PyTorch",
+   "Spark"
+  ],
+  "idea": "Recommend courses from a student's skills.",
+  "about": "A collection of ready examples for building recommendation systems, like \"you may also like\" on shopping or video apps. It shows how to prepare data, train models and measure them."
+ },
+ {
+  "order": 11,
+  "fieldId": 2,
+  "field": "Data Science & MLOps",
+  "icon": "📊",
+  "color": "#5ce1e6",
+  "name": "Real-Time Feature Store",
+  "repo": "feast-dev/feast",
+  "tech": [
+   "Python",
+   "Redis",
+   "Feature Store"
+  ],
+  "idea": "Power a live fraud detection API.",
+  "about": "A store for the inputs (features) that ML models use, such as a customer’s recent spending. It gives the same values during training and live prediction, which prevents mismatches."
+ },
+ {
+  "order": 12,
+  "fieldId": 3,
+  "field": "Data Engineering",
+  "icon": "🗄️",
+  "color": "#8bef8b",
+  "name": "Pipeline Orchestration",
+  "repo": "apache/airflow",
+  "tech": [
+   "Python",
+   "Airflow",
+   "PostgreSQL",
+   "Docker"
+  ],
+  "idea": "Build a daily job-market ETL.",
+  "about": "A tool that runs data tasks in the right order and on time, for example collecting data every night, cleaning it and loading it into a database. A dashboard shows what succeeded or failed."
+ },
+ {
+  "order": 13,
+  "fieldId": 3,
+  "field": "Data Engineering",
+  "icon": "🗄️",
+  "color": "#8bef8b",
+  "name": "Stream Processing",
+  "repo": "apache/flink",
+  "tech": [
+   "Java",
+   "Flink",
+   "Kafka"
+  ],
+  "idea": "Detect trending topics in real time.",
+  "about": "An engine that processes data the moment it arrives instead of waiting for a batch. It is used for tasks such as spotting fraud in payments or updating live dashboards."
+ },
+ {
+  "order": 14,
+  "fieldId": 3,
+  "field": "Data Engineering",
+  "icon": "🗄️",
+  "color": "#8bef8b",
+  "name": "Lakehouse Query Engine",
+  "repo": "trinodb/trino",
+  "tech": [
+   "Java",
+   "Trino",
+   "Iceberg",
+   "SQL"
+  ],
+  "idea": "Query S3-style storage and databases together.",
+  "about": "Lets you run one SQL query over data kept in different places, such as a data lake and a database, without first copying it all into one system. It is built for very large data."
+ },
+ {
+  "order": 15,
+  "fieldId": 3,
+  "field": "Data Engineering",
+  "icon": "🗄️",
+  "color": "#8bef8b",
+  "name": "Data Transformation",
+  "repo": "dbt-labs/dbt",
+  "tech": [
+   "dbt",
+   "SQL",
+   "Data Testing"
+  ],
+  "idea": "Model e-commerce data with quality tests.",
+  "about": "Helps turn raw data into clean tables for reports using SQL. It also tests data quality, writes documentation and shows which table depends on which."
+ },
+ {
+  "order": 16,
+  "fieldId": 4,
+  "field": "Cybersecurity",
+  "icon": "🛡️",
+  "color": "#ff9f68",
+  "name": "SOC and SIEM Platform",
+  "repo": "wazuh/wazuh",
+  "tech": [
+   "Wazuh",
+   "SIEM",
+   "XDR"
+  ],
+  "idea": "Add LLM summaries for security alerts.",
+  "about": "A security monitoring platform. A small agent on each computer sends activity to a central server, which spots suspicious behaviour, checks for weaknesses and alerts the team."
+ },
+ {
+  "order": 17,
+  "fieldId": 4,
+  "field": "Cybersecurity",
+  "icon": "🛡️",
+  "color": "#ff9f68",
+  "name": "Runtime Security",
+  "repo": "cilium/tetragon",
+  "tech": [
+   "Go",
+   "eBPF",
+   "Kubernetes"
+  ],
+  "idea": "Send an alert when a container opens a shell.",
+  "about": "A security tool for containers. It watches what programs do inside a Kubernetes cluster, such as opening files or making network connections, and can stop actions that break your rules."
+ },
+ {
+  "order": 18,
+  "fieldId": 4,
+  "field": "Cybersecurity",
+  "icon": "🛡️",
+  "color": "#ff9f68",
+  "name": "Intrusion Detection",
+  "repo": "OISF/suricata",
+  "tech": [
+   "C",
+   "Rust",
+   "Network Security"
+  ],
+  "idea": "Build an ML dashboard over its alert logs.",
+  "about": "A network guard that examines traffic passing through. It compares it with rules for known attacks, records what it sees and can block harmful traffic."
+ },
+ {
+  "order": 19,
+  "fieldId": 4,
+  "field": "Cybersecurity",
+  "icon": "🛡️",
+  "color": "#ff9f68",
+  "name": "Threat Intelligence Sharing",
+  "repo": "MISP/MISP",
+  "tech": [
+   "PHP",
+   "Threat Intel",
+   "APIs"
+  ],
+  "idea": "Flag risky IPs from your own server logs.",
+  "about": "A shared database of cyber threats. Security teams record dangerous IP addresses, websites and malware signs, and share them so others can protect themselves early."
+ },
+ {
+  "order": 20,
+  "fieldId": 5,
+  "field": "Cloud & DevOps",
+  "icon": "☁️",
+  "color": "#7aa8ff",
+  "name": "GitOps Deployment",
+  "repo": "argoproj/argo-cd",
+  "tech": [
+   "Go",
+   "Kubernetes",
+   "GitOps"
+  ],
+  "idea": "Deploy a three-service app with auto rollback.",
+  "about": "Automates deployment to Kubernetes. You describe your app’s setup in Git, and Argo CD makes the live system match it, showing any differences and letting you roll back."
+ },
+ {
+  "order": 21,
+  "fieldId": 5,
+  "field": "Cloud & DevOps",
+  "icon": "☁️",
+  "color": "#7aa8ff",
+  "name": "Observability System",
+  "repo": "open-telemetry/opentelemetry-demo",
+  "tech": [
+   "OpenTelemetry",
+   "Microservices",
+   "Docker"
+  ],
+  "idea": "Inject a failure and trace its cause.",
+  "about": "A demo online shop built to teach observability, which means understanding what happens inside a running system. You can follow one request across services and find where it slows or fails."
+ },
+ {
+  "order": 22,
+  "fieldId": 5,
+  "field": "Cloud & DevOps",
+  "icon": "☁️",
+  "color": "#7aa8ff",
+  "name": "Monitoring Platform",
+  "repo": "prometheus/prometheus",
+  "tech": [
+   "Go",
+   "PromQL",
+   "Alerting"
+  ],
+  "idea": "Monitor your own API and set alerts.",
+  "about": "A monitoring tool that regularly collects numbers from your apps, such as response time and error count. You can query them and receive an alert when something looks wrong."
+ },
+ {
+  "order": 23,
+  "fieldId": 5,
+  "field": "Cloud & DevOps",
+  "icon": "☁️",
+  "color": "#7aa8ff",
+  "name": "Developer Portal",
+  "repo": "backstage/backstage",
+  "tech": [
+   "TypeScript",
+   "React",
+   "Node.js"
+  ],
+  "idea": "Make a one-click project starter.",
+  "about": "A single website for a company’s developers. It lists all services and their owners, keeps documents together and creates new projects from templates."
+ },
+ {
+  "order": 24,
+  "fieldId": 6,
+  "field": "App Development",
+  "icon": "📱",
+  "color": "#d59bff",
+  "name": "Backend as a Service",
+  "repo": "appwrite/appwrite",
+  "tech": [
+   "Docker",
+   "Auth",
+   "Database",
+   "APIs"
+  ],
+  "idea": "Build a campus events app on it.",
+  "about": "A ready-made backend for web and mobile apps. It provides user login, a database, file storage and server functions, so you can focus on building the screens."
+ },
+ {
+  "order": 25,
+  "fieldId": 6,
+  "field": "App Development",
+  "icon": "📱",
+  "color": "#d59bff",
+  "name": "Realtime App Backend",
+  "repo": "supabase/supabase",
+  "tech": [
+   "PostgreSQL",
+   "TypeScript",
+   "Realtime"
+  ],
+  "idea": "Build a live study-group chat app.",
+  "about": "A backend built on the PostgreSQL database. It gives you login, instant APIs, file storage and live updates, so changes appear on users’ screens without refreshing."
+ },
+ {
+  "order": 26,
+  "fieldId": 6,
+  "field": "App Development",
+  "icon": "📱",
+  "color": "#d59bff",
+  "name": "Video Meeting App",
+  "repo": "jitsi/jitsi-meet",
+  "tech": [
+   "WebRTC",
+   "React",
+   "React Native"
+  ],
+  "idea": "Add AI meeting notes.",
+  "about": "A video meeting app like Google Meet that you can host yourself. It supports group calls, screen sharing and chat in the browser and on mobile."
+ },
+ {
+  "order": 27,
+  "fieldId": 6,
+  "field": "App Development",
+  "icon": "📱",
+  "color": "#d59bff",
+  "name": "Team Chat Mobile App",
+  "repo": "zulip/zulip-flutter",
+  "tech": [
+   "Flutter",
+   "Dart"
+  ],
+  "idea": "Add smart summaries of unread messages.",
+  "about": "The mobile app for Zulip, a team chat tool. Messages are grouped into topics, so people can follow one discussion without reading everything else."
+ },
+ {
+  "order": 28,
+  "fieldId": 7,
+  "field": "Distributed Systems",
+  "icon": "🕸️",
+  "color": "#ff85d0",
+  "name": "Durable Workflow Engine",
+  "repo": "temporalio/temporal",
+  "tech": [
+   "Go",
+   "Distributed Workers",
+   "Retries"
+  ],
+  "idea": "Build a payment flow that survives crashes.",
+  "about": "Helps long, multi-step processes finish even if a server crashes. For example, if money is deducted but the next step fails, it remembers the progress and continues or retries."
+ },
+ {
+  "order": 29,
+  "fieldId": 7,
+  "field": "Distributed Systems",
+  "icon": "🕸️",
+  "color": "#ff85d0",
+  "name": "Background Job Queue",
+  "repo": "hibiken/asynq",
+  "tech": [
+   "Go",
+   "Redis",
+   "Worker Pools"
+  ],
+  "idea": "Build a bulk email service with retries.",
+  "about": "A Go library for work that should happen in the background, such as sending emails or resizing images. Tasks wait in a Redis queue and workers process them, retrying failures."
+ },
+ {
+  "order": 30,
+  "fieldId": 7,
+  "field": "Distributed Systems",
+  "icon": "🕸️",
+  "color": "#ff85d0",
+  "name": "Message Broker",
+  "repo": "redpanda-data/redpanda",
+  "tech": [
+   "C++",
+   "Kafka API",
+   "Raft"
+  ],
+  "idea": "Create a live order tracking system.",
+  "about": "A system that moves large streams of messages between applications, such as orders or sensor readings. It works with Kafka tools and is designed to be fast and simpler to run."
+ },
+ {
+  "order": 31,
+  "fieldId": 7,
+  "field": "Distributed Systems",
+  "icon": "🕸️",
+  "color": "#ff85d0",
+  "name": "Distributed Database",
+  "repo": "cockroachdb/cockroach",
+  "tech": [
+   "Go",
+   "SQL",
+   "Raft"
+  ],
+  "idea": "Demo a bank app that survives node failure.",
+  "about": "A SQL database that keeps copies of data on several machines. If one machine fails, the others keep working, which suits apps that cannot afford downtime, like banking."
+ }
+]
