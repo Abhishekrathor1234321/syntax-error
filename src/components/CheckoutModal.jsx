@@ -2,6 +2,9 @@ import { useState } from "react";
 
 const API_BASE = "https://syntax-error-1xds.vercel.app";
 
+// Coupon UI on/off switch. Wapas chalu karna ho to true kar do.
+const ENABLE_COUPONS = false;
+
 function CheckoutModal({ course, onClose, onProceed }) {
   const [name, setName] = useState(localStorage.getItem("user") || "");
   const [email, setEmail] = useState(localStorage.getItem("email") || "");
@@ -46,7 +49,7 @@ function CheckoutModal({ course, onClose, onProceed }) {
         setAppliedCoupon(null);
       }
     } catch (err) {
-      setCouponError("Kuch galat ho gaya, dobara try karo");
+      setCouponError("Something went wrong, please try again");
     } finally {
       setCouponLoading(false);
     }
@@ -115,6 +118,7 @@ function CheckoutModal({ course, onClose, onProceed }) {
         </div>
 
         {/* Coupon — Topmate-style: collapsed pill until clicked */}
+        {ENABLE_COUPONS && (
         <div style={{ marginBottom: "16px" }}>
           {appliedCoupon ? (
             <div style={{
@@ -200,6 +204,7 @@ function CheckoutModal({ course, onClose, onProceed }) {
             </div>
           )}
         </div>
+        )}
 
         {/* Order Summary */}
         <div style={{ background: "#1e293b", borderRadius: "10px", padding: "14px", marginBottom: "16px" }}>
