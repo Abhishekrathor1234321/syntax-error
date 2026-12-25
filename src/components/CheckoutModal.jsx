@@ -3,7 +3,7 @@ import { useState } from "react";
 const API_BASE = "https://syntax-error-1xds.vercel.app";
 
 // Coupon UI on/off switch. Wapas chalu karna ho to true kar do.
-const ENABLE_COUPONS = false;
+const ENABLE_COUPONS = true;
 
 function CheckoutModal({ course, onClose, onProceed }) {
   const [name, setName] = useState(localStorage.getItem("user") || "");
