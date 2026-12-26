@@ -80,8 +80,8 @@ export default function ProjectsHero({ q, setQ, children }) {
       </div>
 
       <div className="ph-copy">
-        <h1>Build projects that get your resume noticed</h1>
-        <p>Pick a project with real source code, add your own feature and walk into interviews with something to talk about.</p>
+        <h1>Build projects that make you a Top 1% candidate</h1>
+        <p>Pick industry-level projects, master in-demand technologies, and stand out from 99% of other candidates.</p>
       </div>
 
       <div className="ph-panel">
