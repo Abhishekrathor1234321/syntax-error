@@ -21,6 +21,17 @@ const notesPdfMap = {
   "Operating System": "notes/oprating system interview question.pdf",
 };
 
+// Har course ka player page. Naya course aaye to bas yahan ek line jodo.
+const COURSE_ROUTES = {
+  "The Complete Data Structure & Algorithm Course 2026": "/dsa-course",
+  "The Complete TCS NQT Course 2026": "/tcs-course",
+  "TCS PYQ Practice — DSA + Aptitude 2026": "/tcs-practice",
+  "The Complete Infosys Course 2026": "/infosys-course",
+};
+
+const getCoursePath = (title) =>
+  `${COURSE_ROUTES[title] || "/course"}/${encodeURIComponent(title)}`;
+
 function DashboardPage() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -231,17 +242,7 @@ function DashboardPage() {
                         <div className="dash-note-expanded">
                           <button
                             className="dash-view-btn"
-                          onClick={() => {
-  if (course.title === "The Complete Data Structure & Algorithm Course 2026") {
-    navigate(`/dsa-course/${encodeURIComponent(course.title)}`);
-  }   else if (course.title === "The Complete TCS NQT Course 2026") {
-  navigate(`/tcs-course/${encodeURIComponent(course.title)}`);}
-   else if (course.title === "TCS PYQ Practice — DSA + Aptitude 2026") {  // ← ADD THIS
-  navigate(`/tcs-practice/${encodeURIComponent(course.title)}`);}
-  else {
-    navigate(`/course/${encodeURIComponent(course.title)}`);
-  }
-}}
+                            onClick={() => navigate(getCoursePath(course.title))}
                           >
                             ▶️ Watch Now
                           </button>
@@ -254,8 +255,6 @@ function DashboardPage() {
             )}
           </>
         )}
-
-       
 
         {/* COURSES TAB */}
         {activeTab === "courses" && (
@@ -286,24 +285,7 @@ function DashboardPage() {
                         <div className="dash-note-expanded">
                           <button
                             className="dash-view-btn"
-                         onClick={() => {
-  if (course.title === "The Complete Data Structure & Algorithm Course 2026") {
-    navigate(`/dsa-course/${encodeURIComponent(course.title)}`);
-  } 
-   else if (course.title === "The Complete TCS NQT Course 2026") {
-    navigate(`/tcs-course/${encodeURIComponent(course.title)}`);
-  }
-   else if (course.title === "TCS PYQ Practice — DSA + Aptitude 2026") {
-    navigate(`/tcs-practice/${encodeURIComponent(course.title)}`);
-  } 
-
-  else if (course.title === "The Complete Infosys Course 2026") {
-  navigate(`/infosys-course/${encodeURIComponent(course.title)}`);
-}
-  else {
-    navigate(`/course/${encodeURIComponent(course.title)}`);
-  }
-}}
+                            onClick={() => navigate(getCoursePath(course.title))}
                           >
                             ▶️ Watch Now
                           </button>
@@ -326,8 +308,8 @@ function DashboardPage() {
             </div>
           </>
         )}
-          
-           {/* DOWNLOADED NOTES TAB */}
+
+        {/* DOWNLOADED NOTES TAB */}
         {activeTab === "notes" && (
           <>
             <h1 className="dash-heading">📥 Downloaded Notes</h1>
