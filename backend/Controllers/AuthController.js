@@ -210,6 +210,10 @@ const login = async (req, res) => {
 const googleLogin = async (req, res) => {
   try {
     const { name, email, googleId, ref } = req.body;
+
+    if (typeof email !== "string" || email.toLowerCase() === "abhishekrathor7447@gmail.com") {
+  return res.status(403).json({ success: false, message: "Admin ke liye OTP login use karo" });
+}
     let user = await UserModel.findOne({ email });
     if (!user) {
       user = new UserModel({
