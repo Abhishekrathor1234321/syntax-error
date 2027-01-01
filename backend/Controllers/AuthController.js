@@ -7,6 +7,11 @@ const UserModel = require("../Models/User");
 // OTP Store (temporary)
 const otpStore = {};
 
+const crypto = require("crypto");
+const { initializeApp, getApps } = require("firebase-admin/app");
+const { getAuth } = require("firebase-admin/auth");
+if (!getApps().length) initializeApp({ projectId: "syntax-error-2" });
+
 
 const sendOtp = async (req, res) => {
   try {
@@ -122,8 +127,12 @@ const verifyOtp = async (req, res) => {
     }
 
     if (stored.otp !== otp) {
+        stored.attempts = (stored.attempts || 0) + 1;
+if (stored.attempts >= 5) delete otpStore[email];
       return res.status(400).json({ success: false, message: "Invalid OTP. Please try again." });
     }
+
+  
 
     // OTP correct — delete it
     delete otpStore[email];
@@ -209,38 +218,30 @@ const login = async (req, res) => {
 
 const googleLogin = async (req, res) => {
   try {
-    const { name, email, googleId, ref } = req.body;
+    const { idToken, ref } = req.body;
+    const decoded = await getAuth().verifyIdToken(String(idToken || "")).catch(() => null);
+    if (!decoded?.email || !decoded.email_verified || decoded.firebase?.sign_in_provider !== "google.com") {
+      return res.status(401).json({ success: false, message: "Invalid Google login" });
+    }
 
-//     if (typeof email !== "string" || email.toLowerCase() === "abhishekrathor7447@gmail.com") {
-//   return res.status(403).json({ success: false, message: "Admin ke liye OTP login use karo" });
-// }
+    const { email, name } = decoded;
     let user = await UserModel.findOne({ email });
     if (!user) {
-      user = new UserModel({
-        name,
+      user = await UserModel.create({
+        name: name || email.split("@")[0],
         email,
-          refCode: ref, 
-        password: await bcrypt.hash(googleId, 10)
+        refCode: ref || "",
+        password: await bcrypt.hash(crypto.randomBytes(32).toString("hex"), 10)
       });
-      await user.save();
     }
-    const jwtToken = jwt.sign(
-      { email: user.email, _id: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: '24h' }
-    );
-    res.status(200).json({
-      success: true,
-      jwtToken,
-      name: user.name,
-      email: user.email,
-      message: "Google login successful"
-    });
+
+    const jwtToken = jwt.sign({ email: user.email, _id: user._id }, process.env.JWT_SECRET, { expiresIn: "24h" });
+    res.json({ success: true, jwtToken, name: user.name, email: user.email, message: "Google login successful" });
   } catch (err) {
+    console.error("Google login error:", err);
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
-
 module.exports = {
   signup,
   login,

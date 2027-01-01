@@ -174,10 +174,10 @@ router.post('/apply', ensureAuthenticated, async (req, res) => {
             return res.status(400).json({ success: false, message: 'Coupon ki usage limit khatam ho chuki hai' });
         }
 
-        const userUsage = coupon.usedBy.find((u) => u.email === userEmail);
-        if (userUsage && userUsage.count >= coupon.perUserLimit) {
-            return res.status(400).json({ success: false, message: 'Aap is coupon ko already use kar chuke hain' });
-        }
+        // const userUsage = coupon.usedBy.find((u) => u.email === userEmail);
+        // if (userUsage && userUsage.count >= coupon.perUserLimit) {
+        //     return res.status(400).json({ success: false, message: 'Aap is coupon ko already use kar chuke hain' });
+        // }
 
         let discountAmount =
             coupon.discountType === 'percentage'

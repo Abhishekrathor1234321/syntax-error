@@ -5,10 +5,12 @@ import AdminTcsAptitude from "./AdminTcsAptitude";
 import AdminTcsCsHr from "./AdminTcsCsHr";
 import AdminTcsCoding from "./AdminTcsCoding";
 import AdminOfferControl from "./Adminoffercontrol";
+import AdminReferral from "./AdminReferral";
 
 import AdminOpenings from "../../admin/AdminOpenings";
 
 import AdminJobs from "../../admin/AdminJobs";
+import AdminUsers from "./AdminUsers";
 
 const COURSES = [
   "The Complete Data Structure & Algorithm Course 2026",
@@ -492,7 +494,7 @@ useEffect(() => {
 
       {/* Tabs */}
       <div style={{ display: "flex", gap: "12px", margin: "24px 0 16px", flexWrap: "wrap" }}>
-       {["sales", "tracking", "grant", "coupons", "offer", "tcsprep", "openings", "jobs"].map(tab => (
+       {["sales", "tracking", "grant", "coupons", "offer", "tcsprep", "openings", "jobs", "referral", "users"].map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -510,6 +512,8 @@ useEffect(() => {
             {tab === "tcsprep" && "🎯 TCS Prep"}
             {tab === "openings" && "💼 Jobs & Internships"}
             {tab === "jobs" && "🧑‍💼 Jobs Portal"}
+            {tab === "referral" && "💸 Referrals"}
+            {tab === "users" && "👥 Users"}   
           </button>
         ))}
       </div>
@@ -973,7 +977,9 @@ useEffect(() => {
          <AdminOfferControl apiBase="https://syntax-error-1xds.vercel.app" />
         </div>
       )}
-
+    
+{activeTab === "referral" && <AdminReferral />}
+  {activeTab === "users" && <AdminUsers />}
       {/* TCS Prep Tab */}
       {activeTab === "tcsprep" && (
         <div style={{ padding: "0 0 40px" }}>

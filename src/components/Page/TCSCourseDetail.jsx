@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import CheckoutModal from "../CheckoutModal";
 import "./TCSCourseDetail.css";
+import ReferButton, { getAff } from "../ReferButton";
 
 const WHATSAPP_NUMBER =
   import.meta.env.VITE_WHATSAPP_NUMBER || "919232169325";
@@ -91,6 +92,7 @@ function TCSCourseDetail() {
           body: JSON.stringify({
             amount: finalAmount,
             courseTitle: "The Complete TCS NQT Course 2026",
+             couponCode: couponCode || null,
           }),
         }
       );
@@ -133,6 +135,7 @@ function TCSCourseDetail() {
           amount: finalAmount,
           couponCode: couponCode || null,  
           ref: refCode,
+          aff: getAff(),
         }),
       }
     );
@@ -423,7 +426,9 @@ const formattedOfferTime =
   onClick={handleEnrollClick}
 >
   Enroll Now →
+  
 </button>
+{/* <ReferButton courseTitle="The Complete TCS NQT Course 2026" path="/course-detail/tcs2026" /> */}
 
 {/* COURSE PREVIEW */}
 <div className="cd-preview-video">

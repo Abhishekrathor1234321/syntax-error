@@ -72,8 +72,12 @@ app.use('/openings', OpeningRouter);
 app.use('/jobs', JobRouter);
 app.use('/tcs', TcsRouter);
 app.use('/coding', CodingRouter);
-
+app.use('/referral', require('./Routes/ReferralRouter'));
+app.use('/members', require('./Routes/AdminUsersRouter'));
 app.use('/api/projects', require('./Routes/ProjectRouter'));
+app.use('/profile-details', require('./Routes/ProfileRouter'));
+
+app.use('/mock', require('./Routes/MockRouter'));
 
 // Start server only after MongoDB connection is ready
 const startServer = async () => {

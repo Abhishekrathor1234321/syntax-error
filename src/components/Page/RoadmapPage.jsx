@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageLayout from "../PageLayout";
+import OfferPopup from "./Offerpopup";
 
 const roadmaps = [
   {
@@ -101,6 +102,7 @@ function RoadmapPage() {
 
   return (
     <section id="roadmap">
+         <OfferPopup />
       <PageLayout
         title="Developer Roadmaps with Free Resources"
         subtitle="Step-by-step learning paths to fast-track your developer career."

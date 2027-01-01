@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+
+import MiniProfileRing from "./MiniProfileRing";
 import "./Navbar.css";
 
 const navLinks = [
@@ -190,21 +192,7 @@ function Navbar({ showJobsPopup, setShowJobsPopup }) {
                   to="/dashboard"
                   className="flex items-center gap-2 hover:opacity-80 transition"
                 >
-                  <div style={{
-                    width: "34px",
-                    height: "34px",
-                    borderRadius: "50%",
-                    background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: "bold",
-                    fontSize: "14px",
-                    color: "white",
-                    flexShrink: 0
-                  }}>
-                    {user.charAt(0).toUpperCase()}
-                  </div>
+                 <MiniProfileRing letter={user.charAt(0).toUpperCase()} />
                   <span className="text-sm text-green-400 font-semibold">
                     My Dashboard
                   </span>

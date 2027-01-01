@@ -3,6 +3,10 @@ import { useNavigate } from "react-router-dom";
 import "./DashboardPage.css";
 import { API_BASE } from "../../config";
 
+import ReferEarn from "../ReferEarn"; 
+
+import ProfileCompletion from "../ProfileCompletion";
+
 const TCS_API_BASE = API_BASE;
 
 const notesPdfMap = {
@@ -96,6 +100,7 @@ function DashboardPage() {
     { id: "notes", label: "📥 Notes" },
     { id: "courses", label: "🎓 Courses" },
     { id: "tcsprep", label: "🏆 TCS Prep" },
+   { id: "refer", label: "💸 Refer & Earn", disabled: true },
     { id: "settings", label: "⚙️ Settings" },
   ];
 
@@ -106,27 +111,27 @@ function DashboardPage() {
       <div className="dash-sidebar">
         {/* Profile */}
         <div className="dash-profile">
-          <div className="dash-avatar">
-            {user?.name?.charAt(0).toUpperCase()}
-          </div>
+         <ProfileCompletion letter={user?.name?.charAt(0).toUpperCase()} />
           <div className="dash-profile-info">
             <h3 className="dash-name">{user?.name}</h3>
             <p className="dash-email">{user?.email}</p>
           </div>
         </div>
 
-        {/* Menu */}
-        <div className="dash-menu">
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              className={`dash-menu-item ${activeTab === tab.id ? "active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+       {/* Menu */}
+<div className="dash-menu">
+  {tabs.map(tab => (
+    <button
+      key={tab.id}
+      className={`dash-menu-item ${activeTab === tab.id ? "active" : ""}`}
+      onClick={() => setActiveTab(tab.id)}
+      disabled={tab.disabled}
+      style={tab.disabled ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
+    >
+      {tab.label}
+    </button>
+  ))}
+</div>
       </div>
 
       {/* Main Content */}
@@ -414,6 +419,8 @@ function DashboardPage() {
             )}
           </>
         )}
+
+        {activeTab === "refer" && <ReferEarn />}  
 
         {/* SETTINGS TAB */}
         {activeTab === "settings" && (

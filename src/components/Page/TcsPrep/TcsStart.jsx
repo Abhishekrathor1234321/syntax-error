@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./tcs.css";
 
+
 // TODO: jab site live/deploy karoge, yahan production backend URL daal dena
 const API_BASE = "https://syntax-error-1xds.vercel.app";
 
@@ -30,6 +31,7 @@ const categories = [
     mockTest: true,
   },
 ];
+
 
 export default function TcsStart() {
   const navigate = useNavigate();
@@ -136,41 +138,43 @@ export default function TcsStart() {
       {error && <p style={{ color: "#f87171" }}>{error}</p>}
       <div className="inside-grid" style={{ marginTop: "2rem" }}>
   {categories.map((c) =>
-    c.mockTest ? (
-     <div
-  key={c.key}
-  className="card mock-test-card"
-  aria-disabled="true"
-  style={{
-    position: "relative",
-    overflow: "hidden",
-    cursor: "default",
-    pointerEvents: "none",
-    color: "inherit",
-  }}
->
-  <div className="soon-strip">
-    <div className="soon-track">
-      {Array.from({ length: 12 }).map((_, i) => (
-        <span key={i}> COMING SOON</span>
-      ))}
+   c.mockTest ? (
+  <div
+    key={c.key}
+    className="card mock-test-card"
+    aria-disabled="true"
+    style={{ position: "relative", overflow: "hidden", color: "inherit", cursor: "not-allowed" }}
+  >
+    <div className="soon-strip">
+      <div className="soon-track">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <span key={i}> COMING SOON</span>
+        ))}
+      </div>
+    </div>
+
+    <div className="mock-test-content" style={{ opacity: 0.55, paddingTop: 26 }}>
+      <div className="mock-test-header">
+        <h3>Mock Test</h3>
+        <span className="mock-test-duration">⏱️ 190 Minutes</span>
+      </div>
+      <p>Practice a full-length placement test in a real exam-like environment.</p>
+      <button
+        type="button"
+        className="btn btn-primary"
+        disabled
+        style={{
+          marginTop: "16px",
+          background: "linear-gradient(135deg, #ff8a00, #e52e71)",
+          color: "#fff",
+          border: "none",
+          cursor: "not-allowed",
+        }}
+      >
+        Start →
+      </button>
     </div>
   </div>
-
-  <div className="mock-test-content">
-  <div className="mock-test-header">
-    <h3>Mock Test</h3>
-
-    <span className="mock-test-duration">
-      ⏱️ 190 Minutes
-    </span>
-  </div>
-
-  <p>
-    Practice a full-length placement test in a real exam-like environment.
-  </p>
-</div>
-</div>
     ) : c.comingSoon ? (
       <div
         key={c.key}

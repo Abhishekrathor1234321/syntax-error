@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Offerpopup.css";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const API = "https://syntax-error-1xds.vercel.app";
 /**
@@ -13,6 +14,8 @@ export default function OfferPopup() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
+  const navigate = useNavigate();
+const location = useLocation();
 
   // ── Offer fetch ──
   useEffect(() => {
@@ -26,10 +29,9 @@ export default function OfferPopup() {
 
         const o = data.offer;
         // Ek session me ek hi baar dikhao (offer change hone par dobara dikhega)
-        const seenKey = `offerSeen:${o.couponCode}:${o.discount}:${o.name}:${o.updatedAt || ""}`;
-        if (sessionStorage.getItem(seenKey)) return;
+       
 
-        setOffer({ ...o, seenKey });
+       setOffer(o);
         timerRef.current = setTimeout(() => setOpen(true), 600);
       } catch (err) {
         // Offer na aaye to page normal chalega
@@ -43,13 +45,15 @@ export default function OfferPopup() {
     };
   }, []);
 
-  const close = () => {
-    if (offer?.seenKey) sessionStorage.setItem(offer.seenKey, "1");
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
+  const grabDeal = () => {
+  close();
+  navigate("/courses", { state: { fromOffer: true } });
+};
   // ── Esc se close + background scroll lock ──
   useEffect(() => {
+    if (location.state?.fromOffer) return;
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
@@ -124,7 +128,7 @@ export default function OfferPopup() {
           </button>
         </div>
 
-        <button className="op-cta" onClick={close}>
+       <button className="op-cta" onClick={grabDeal}>
           Grab the Deal →
         </button>
         <p className="op-note">Apply this code at checkout while enrolling.</p>

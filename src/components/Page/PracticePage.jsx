@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Circle, Zap, Flame, Skull, ExternalLink, Code2 } from "lucide-react";
 import { solutions } from "./solutionsData";
+import OfferPopup from "./Offerpopup";
 import Navbar from "../Navbar";
 
 const questions = [
@@ -172,6 +173,8 @@ const PracticePage = () => {
 
   return (
     <div style={{ minHeight: "100vh", background: "#0b1220" }}>
+
+         <OfferPopup />
       <Navbar />
       <div style={{ paddingTop: "56px" }}>
         <div style={{ maxWidth: "672px", margin: "0 auto", padding: "32px 20px" }}>

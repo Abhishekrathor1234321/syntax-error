@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { jobsApi, loggedIn, trackVisitor, fmtCount } from "../lib/jobsApi";
 import "./Jobs.css";
-
+import OfferPopup from "../components/Page/Offerpopup";
 // Instant alerts are switched off for now. Set this to true to show the link again (the code is kept).
 const ALERTS_ENABLED = false;
 
@@ -302,6 +302,7 @@ export default function Jobs() {
 
   return (
     <div className="jb-wrap" data-theme={theme}>
+         <OfferPopup />
       <div className="jb-layout">
         {showF && <div className="jb-ov" onClick={() => setShowF(false)} />}
         <aside className={`jb-side ${showF ? "open" : ""}`}>

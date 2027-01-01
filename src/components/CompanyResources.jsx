@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import "./CompanyResources.css";
+import OfferPopup from "./Page/Offerpopup";
 
 /* ═══════════════════════════════════════════════════════════════
    HOW TO USE
@@ -109,6 +110,7 @@ function CompanyResources() {
 
   return (
     <div className="cr-page" data-theme={theme}>
+         <OfferPopup />
       <div className="cr-wrap">
         {/* top bar */}
         <div className="cr-top">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { trackVisitor } from "./lib/jobsApi";
-import { Routes, Route, Navigate, useParams , useNavigate} from "react-router-dom";
+import { Routes, Route, Navigate, useParams , useNavigate, useLocation} from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
@@ -74,6 +74,10 @@ import ReviewsPage from "./components/ReviewsPage";
 
 import Projects from './components/Page/Projects/Projects';
 
+import MockTests from "./components/Page/MockTests";
+
+import MockDemo from "./components/Page/MockDemo";
+
 // ✅ Admin Route — sirf tumhara email personally
 const AdminRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -104,7 +108,42 @@ const CoursePageSwitcher = () => {
 function App() {
   const navigate = useNavigate();
   useEffect(() => { trackVisitor(); }, []);
+
+  useEffect(() => {
+  const aff = new URLSearchParams(window.location.search).get("aff");
+  if (aff) {
+    localStorage.setItem("aff", JSON.stringify({ code: aff, until: Date.now() + 60 * 86400000 }));
+  }
+}, []);
 const openJobs = () => navigate("/jobs");
+
+const { pathname } = useLocation();
+useEffect(() => {
+  const page = /^\/(tcs|coding)/.test(pathname) ? "tcs"
+    : pathname.startsWith("/practice") ? "practice"
+    : pathname.startsWith("/jobs") ? "jobs" : "";
+  if (!page) return;
+
+  let lastAction = Date.now();
+  const mark = () => { lastAction = Date.now(); };
+  const events = ["mousemove", "keydown", "scroll", "touchstart"];
+  events.forEach((e) => window.addEventListener(e, mark));
+
+  const timer = setInterval(() => {
+    const token = localStorage.getItem("token");
+    if (!token || document.hidden || Date.now() - lastAction > 300000) return;
+    fetch("http://localhost:8081/members/ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ page })
+    }).catch(() => {});
+  }, 60000);
+
+  return () => {
+    clearInterval(timer);
+    events.forEach((e) => window.removeEventListener(e, mark));
+  };
+}, [pathname]);
 
   return (
     <div className="app">
@@ -137,6 +176,14 @@ const openJobs = () => navigate("/jobs");
  <Route path="aptitude" element={<TcsQuiz type="aptitude" />} />
  <Route path="cshr" element={<TcsQuiz type="cshr" />} />
  <Route path="leaderboard" element={<TcsLeaderboard />} />
+
+ <Route path="mock" element={<PrivateRoute><MockTests /></PrivateRoute>} />
+<Route path="mock/:id" element={<PrivateRoute><MockTests /></PrivateRoute>} />
+
+<Route path="mock" element={<PrivateRoute><MockTests /></PrivateRoute>} />
+<Route path="mock/demo" element={<PrivateRoute><MockDemo /></PrivateRoute>} />   {/* ye nayi line */}
+<Route path="mock/:id" element={<PrivateRoute><MockTests /></PrivateRoute>} />
+
 </Route>
 
 
@@ -190,6 +237,8 @@ const openJobs = () => navigate("/jobs");
 <Route path="/company-resources" element={<CompanyResources />} />
 
 <Route path="/projects/*" element={<Projects />} />
+
+
 
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

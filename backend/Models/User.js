@@ -16,6 +16,29 @@ const UserSchema = new Schema({
         required: true,
     },
     refCode: { type: String, default: "" },
+     affCode: { type: String, unique: true, sparse: true },
+            upiId: { type: String },
+
+            mockTests: [Number],
+mockPayments: [{ paymentId: String, item: String, amount: Number, paidAt: Date }],
+
+            profile: {
+    year: String,
+    batch: String,
+    branch: String,
+    college: String,
+    phone: String,
+    city: String,
+    interests: String
+},
+
+            activity: {
+    tcs: { type: Number, default: 0 },
+    practice: { type: Number, default: 0 },
+    jobs: { type: Number, default: 0 },
+    lastSeen: Date
+},
+
     downloadedNotes: [
         {
             title: String,
@@ -31,6 +54,8 @@ const UserSchema = new Schema({
             title: String,
             amount: { type: Number, default: 0 },
             ref: { type: String, default: "" },
+            
+            paymentId: { type: String },
             purchasedAt: {
                 type: Date,
                 default: Date.now

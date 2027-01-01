@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import OfferPopup from "../Offerpopup";
+
 /* ------------------------------------------------------------------ */
 /*  Content yahin se badlo. Salary / pattern har saal badal sakta hai.  */
 /* ------------------------------------------------------------------ */
@@ -83,6 +85,7 @@ function PaperTable({ rows, label }) {
 export default function TcsLanding() {
   return (
     <main>
+         <OfferPopup />
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="tcs-wrap hero-grid">
