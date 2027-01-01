@@ -184,3 +184,9 @@
 @media (max-width: 520px) {
   .nx-page { padding-top: 88px; }
 }
+
+/* Keep the heading clear of the navbar after scrolling */
+.nx-heading { scroll-margin-top: 100px; }
+
+/* Leave enough room to scroll even when a folder has few notes */
+.nx-grid { min-height: 60vh; align-content: start; }

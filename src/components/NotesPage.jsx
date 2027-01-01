@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./NotesPage.css";
-import OfferPopup from "./Page/Offerpopup";
+
 const file = (id) => `https://drive.google.com/file/d/${id}/view?usp=drivesdk`;
 const folder = (id) => `https://drive.google.com/drive/folders/${id}`;
 
@@ -129,6 +129,16 @@ function NotesPage() {
   const [search, setSearch] = useState("");
   const [active, setActive] = useState("All");
   const query = search.trim().toLowerCase();
+  const headingRef = useRef(null);
+
+  // Open the folder, then scroll to its notes
+  const openFolder = (name) => {
+    setActive(name);
+    setSearch("");
+    setTimeout(() => {
+      headingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
 
   // Search looks across all folders
   const visible = NOTES.filter((n) =>
@@ -139,7 +149,6 @@ function NotesPage() {
 
   return (
     <section id="notes" className="nx-page">
-         <OfferPopup />
       <h1 className="nx-title">Interview Notes &amp; Placement Material</h1>
       <p className="nx-rotator" aria-label="These notes help you prepare for interviews, placements and internships">
         <span aria-hidden="true">These notes help you ace your next</span>
@@ -162,7 +171,7 @@ function NotesPage() {
             key={f.name}
             className={`nx-folder ${!query && active === f.name ? "is-active" : ""}`}
             style={{ "--c": f.color }}
-            onClick={() => { setActive(f.name); setSearch(""); }}
+            onClick={() => openFolder(f.name)}
           >
             <span className="nx-folder-icon">{f.icon}</span>
             <span className="nx-folder-name">{f.name}</span>
@@ -174,7 +183,7 @@ function NotesPage() {
         ))}
       </div>
 
-      <h2 className="nx-heading">{query ? "Search results" : active === "All" ? "All notes" : active}</h2>
+      <h2 ref={headingRef} className="nx-heading">{query ? "Search results" : active === "All" ? "All notes" : active}</h2>
 
       {visible.length === 0 && <p className="nx-sub">No notes found. Try a different name.</p>}
 
