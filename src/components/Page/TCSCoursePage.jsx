@@ -77,44 +77,41 @@ const courseData = {
           { id: 34, title: "Verbal Ability — Part 4",                    videoId: "-0jBDciIk7o", duration: "" },
         ]
       },
-
-       {
-  title: "🧩 Section 2.1 — DSA",
-  lectures: [
-    { id: 35, title: "Coding — Part 1", videoId: "pCvDSgH4-L0", duration: "" },
-    { id: 36, title: "Coding — Part 2", videoId: "U_BoPsu0qgs", duration: "" },
-    { id: 37, title: "Coding — Part 3", videoId: "0f22VrRN1_c", duration: "" },
-    { id: 38, title: "Coding — Part 4", videoId: "En8Bfg_ZnFA", duration: "" },
-    { id: 39, title: "Coding — Part 5", videoId: "f-wZWGTG8ow", duration: "" },
-  ]
-},
-{
-  title: "🟢 Section 2.2 — Greedy Approach",
-  lectures: [
-    { id: 40, title: "Greedy Approach", videoId: "TdL1fy2kYD8", duration: "" },
-  ]
-},
-{
-  title: "🕸️ Section 2.3 — Graph Series",
-  lectures: [
-    { id: 41, title: "Graph — Part 1", videoId: "UJb_VA7v3JM", duration: "" },
-    { id: 42, title: "Graph — Part 2", videoId: "bBIAjKD2lmc", duration: "" },
-    { id: 43, title: "Graph — Part 3", videoId: "MHCu5TyOHBQ",  duration: "" },
-    { id: 44, title: "Graph — Part 4", videoId: "gI-q_1pAg8w", duration: "" },
-  ]
-},
-{
-  title: "📊 Section 2.4 — Dynamic Programming Series",
-  lectures: [
-    { id: 45, title: "DP — Part 1", videoId: "ZKRK6I-kkv4", duration: "" },
-    { id: 46, title: "DP — Part 2", videoId: "2l-s1vSUqVI", duration: "" },
-    { id: 47, title: "DP — Part 3", videoId: "NSMAPEvZuGo",  duration: "" },
-    { id: 48, title: "DP — Part 4", videoId: "wBE6SRt2Fjs", duration: "" },
-    { id: 49, title: "DP — Part 5", videoId: "3xoY4PwIOAQ", duration: "" },
-  ]
-},
-
-
+      {
+        title: "🧩 Section 2.1 — DSA",
+        lectures: [
+          { id: 35, title: "Coding — Part 1", videoId: "pCvDSgH4-L0", duration: "" },
+          { id: 36, title: "Coding — Part 2", videoId: "U_BoPsu0qgs", duration: "" },
+          { id: 37, title: "Coding — Part 3", videoId: "0f22VrRN1_c", duration: "" },
+          { id: 38, title: "Coding — Part 4", videoId: "En8Bfg_ZnFA", duration: "" },
+          { id: 39, title: "Coding — Part 5", videoId: "f-wZWGTG8ow", duration: "" },
+        ]
+      },
+      {
+        title: "🟢 Section 2.2 — Greedy Approach",
+        lectures: [
+          { id: 40, title: "Greedy Approach", videoId: "TdL1fy2kYD8", duration: "" },
+        ]
+      },
+      {
+        title: "🕸️ Section 2.3 — Graph Series",
+        lectures: [
+          { id: 41, title: "Graph — Part 1", videoId: "UJb_VA7v3JM", duration: "" },
+          { id: 42, title: "Graph — Part 2", videoId: "bBIAjKD2lmc", duration: "" },
+          { id: 43, title: "Graph — Part 3", videoId: "MHCu5TyOHBQ",  duration: "" },
+          { id: 44, title: "Graph — Part 4", videoId: "gI-q_1pAg8w", duration: "" },
+        ]
+      },
+      {
+        title: "📊 Section 2.4 — Dynamic Programming Series",
+        lectures: [
+          { id: 45, title: "DP — Part 1", videoId: "ZKRK6I-kkv4", duration: "" },
+          { id: 46, title: "DP — Part 2", videoId: "2l-s1vSUqVI", duration: "" },
+          { id: 47, title: "DP — Part 3", videoId: "NSMAPEvZuGo",  duration: "" },
+          { id: 48, title: "DP — Part 4", videoId: "wBE6SRt2Fjs", duration: "" },
+          { id: 49, title: "DP — Part 5", videoId: "3xoY4PwIOAQ", duration: "" },
+        ]
+      },
 
       // ─────────────────────────────────────────
       // CS FUNDAMENTALS
@@ -144,24 +141,19 @@ const courseData = {
           { id: 55, title: "Generative AI — Part 2",                     videoId: "tWfAdclOGc4", duration: "" },
         ]
       },
-
-        {
+      {
         title: "🧠 Section 6 — Operating System",
         lectures: [
           { id: 56, title: "Operating System",                     videoId: "bnPBSrle5sU", duration: "" },
-        
         ]
       },
-        {
+      {
         title: "🚀 Section 7 — Computer Network",
         lectures: [
           { id: 57, title: "Computer Network",                     videoId: "u1Kfzud_aPY", duration: "" },
-         
         ]
       },
-
-
-       {
+      {
         title: "🔥 Section 8 — Aptitude PYQ",
         lectures: [
           { id: 59, title: "Part 1",                    videoId: "RHFBA-V6rH4", duration: "" },
@@ -170,8 +162,6 @@ const courseData = {
           { id: 62, title: "Part 4",                    videoId: "mukhc_2Kl9U", duration: "" },
         ]
       },
-
-
       {
         title: "🚀 Section 9 — DSA PYQ (Easy)",
         lectures: [
@@ -191,7 +181,6 @@ const courseData = {
           { id: 71, title: "Question-3",  videoId: "wOB5-9L9P-I", duration: "" },
           { id: 72, title: "Question-4",  videoId: "Wt0lqFupp3c", duration: "" },
           { id: 73, title: "Question-5",  videoId: "eXMB3LYgxTU", duration: "" },
-         
         ]
       },
       {
@@ -199,28 +188,31 @@ const courseData = {
         lectures: [
           { id: 74, title: "Question-1",  videoId: "_UiiT6liTi8", duration: "" },
           { id: 75, title: "Question-2",  videoId: "rnJzT4TKyj8", duration: "" },
-         
         ]
       },
-
-
       {
-  title: "📁 Section 12 — Other Resources",
-  lectures: [
-    { 
-      id: 58, 
-      title: "All Other Stuffs — Notes + HR Questions + PYQ", 
-      videoId: null,
-      duration: "",
-      notesOnly: true
-    },
-  ]
-},
-
-
-
-
+        title: "📁 Section 12 — Other Resources",
+        lectures: [
+          {
+            id: 58,
+            title: "All Other Stuffs — Notes + HR Questions + PYQ",
+            videoId: null,
+            duration: "",
+            notesOnly: true
+          },
+        ]
+      },
     ]
+  }
+};
+
+// Read saved progress from this browser
+const loadProgress = (key) => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
   }
 };
 
@@ -234,6 +226,8 @@ function TCSCoursePage() {
   const [activeSection, setActiveSection] = useState(0);
 
   const contentRef = useRef(null);
+  // Storage key is separate for every user and course
+  const progressKeyRef = useRef(null);
 
   const decodedTitle = decodeURIComponent(courseTitle);
   const course = courseData[decodedTitle];
@@ -253,6 +247,8 @@ function TCSCoursePage() {
           );
           if (purchased) {
             setHasAccess(true);
+            progressKeyRef.current = `progress_${data.user._id || data.user.email}_${decodedTitle}`;
+            setCompletedLectures(loadProgress(progressKeyRef.current));
             if (course?.sections?.[0]?.lectures?.[0]) {
               setCurrentLecture(course.sections[0].lectures[0]);
             }
@@ -275,12 +271,29 @@ function TCSCoursePage() {
     contentRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Update the list and save it
+  const saveProgress = (updated) => {
+    setCompletedLectures(updated);
+    try {
+      localStorage.setItem(progressKeyRef.current, JSON.stringify(updated));
+    } catch (err) {
+      console.error("Could not save progress:", err);
+    }
+  };
+
   const toggleCompleted = (lectureId) => {
-    setCompletedLectures(prev =>
-      prev.includes(lectureId)
-        ? prev.filter(id => id !== lectureId)
-        : [...prev, lectureId]
+    saveProgress(
+      completedLectures.includes(lectureId)
+        ? completedLectures.filter(id => id !== lectureId)
+        : [...completedLectures, lectureId]
     );
+  };
+
+  // Used by "Next": marks complete, never unmarks
+  const markCompleted = (lectureId) => {
+    if (!completedLectures.includes(lectureId)) {
+      saveProgress([...completedLectures, lectureId]);
+    }
   };
 
   const getVideoId = (videoId) => {
@@ -298,10 +311,10 @@ function TCSCoursePage() {
 
   if (loading) return <div className="cp-loading">⏳ Loading...</div>;
   if (!hasAccess || !course) return (
-  <div style={{color:"white", padding:"2rem", textAlign:"center"}}>
-    ❌ Course not found. Title: "{decodedTitle}"
-  </div>
-);
+    <div style={{color:"white", padding:"2rem", textAlign:"center"}}>
+      ❌ Course not found. Title: "{decodedTitle}"
+    </div>
+  );
 
   return (
     <div className="cp-wrapper">
@@ -326,29 +339,29 @@ function TCSCoursePage() {
         <div className="cp-content" ref={contentRef}>
 
           {/* Video Player */}
-        <div className="cp-video-container">
-  {currentLecture?.notesOnly ? (
-    <div className="cp-video-placeholder">
-      <span>📂</span>
-      <p>Notes & Resources Section</p>
-      <p style={{ fontSize: "0.85rem", opacity: 0.6 }}>Open the notes folder below</p>
-    </div>
-  ) : getVideoId(currentLecture?.videoId) ? (
-    <iframe
-      src={`https://www.youtube-nocookie.com/embed/${getVideoId(currentLecture.videoId)}?rel=0&modestbranding=1&origin=https://syntaxerrorr.com`}
-      title={currentLecture.title}
-      allowFullScreen
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      className="cp-video"
-      style={{ border: "none" }}
-    />
-  ) : (
-    <div className="cp-video-placeholder">
-      <span>🎬</span>
-      <p>Video Coming Soon</p>
-    </div>
-  )}
-</div>
+          <div className="cp-video-container">
+            {currentLecture?.notesOnly ? (
+              <div className="cp-video-placeholder">
+                <span>📂</span>
+                <p>Notes & Resources Section</p>
+                <p style={{ fontSize: "0.85rem", opacity: 0.6 }}>Open the notes folder below</p>
+              </div>
+            ) : getVideoId(currentLecture?.videoId) ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${getVideoId(currentLecture.videoId)}?rel=0&modestbranding=1&origin=https://syntaxerrorr.com`}
+                title={currentLecture.title}
+                allowFullScreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                className="cp-video"
+                style={{ border: "none" }}
+              />
+            ) : (
+              <div className="cp-video-placeholder">
+                <span>🎬</span>
+                <p>Video Coming Soon</p>
+              </div>
+            )}
+          </div>
 
           {/* Lecture Info */}
           <div className="cp-lecture-info">
@@ -365,104 +378,84 @@ function TCSCoursePage() {
             </div>
           </div>
 
-     {/* Notes Section */}
-{(() => {
-  const genAIIds = [54, 55];
-  const osIds = [56];
-  const cnIds = [57];
-  const oopsIds = [52, 53];
-  const dsaIds = [35, 36, 37, 38, 39];
-  const greedyIds = [40];
-  const graphIds = [41, 42, 43, 44];
-  const dpIds = [45, 46, 47, 48, 49];
-  const aptitudeIds = Array.from({ length: 34 }, (_, i) => i + 1); // 1 to 34
-  const csFundamentalIds = [...osIds, ...cnIds, ...oopsIds]; // OS, CN, OOPs, DBMS etc.
-  const dbmsIds = [50, 51];
-  const otherIds = [58];
-  const aptipyq=[59,60,61,62];
-  const dsaeasypyq=[63,64,65,66,67,68];
-  const dsamediumpyq=[69,70,71,72,73];
-   const dsahardpyq=[74,75];
+          {/* Notes Section */}
+          {(() => {
+            const genAIIds = [54, 55];
+            const osIds = [56];
+            const cnIds = [57];
+            const oopsIds = [52, 53];
+            const dsaIds = [35, 36, 37, 38, 39];
+            const greedyIds = [40];
+            const graphIds = [41, 42, 43, 44];
+            const dpIds = [45, 46, 47, 48, 49];
+            const aptitudeIds = Array.from({ length: 34 }, (_, i) => i + 1); // 1 to 34
+            const csFundamentalIds = [...osIds, ...cnIds, ...oopsIds]; // OS, CN, OOPs, DBMS etc.
+            const dbmsIds = [50, 51];
+            const otherIds = [58];
+            const aptipyq=[59,60,61,62];
+            const dsaeasypyq=[63,64,65,66,67,68];
+            const dsamediumpyq=[69,70,71,72,73];
+            const dsahardpyq=[74,75];
 
-  const id = currentLecture?.id;
+            const id = currentLecture?.id;
 
-  let notesLink = CS_NOTES_LINK; // default
-  let notesLabel = "📂 Open Core CS Notes Folder — All PDFs";
+            let notesLink = CS_NOTES_LINK; // default
+            let notesLabel = "📂 Open Core CS Notes Folder — All PDFs";
 
-  if (genAIIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1fVJ3d3VGlf3qfbhPwSdgtQg3-ndMG4ZO";
-    notesLabel = "📂 Open GenAI Notes Folder — All PDFs";
-  } else if (aptitudeIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1OpXdp-roAVNNb59J8cbZ8wdtB6QO1Aiq"; // 🔴 Replace this
-    notesLabel = "📂 Open Aptitude Notes Folder — All PDFs";
-  } else if (dsaIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/15otNT7EWQ_cMmEAJ14a1K64daZsumlRt";
-    notesLabel = "📂 Open DSA (Coding) Notes — All PDFs";
-  } else if (greedyIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1PcfqlBqlv-NjGcB7dTw_PJHv61bCXZRn";
-    notesLabel = "📂 Open Greedy Approach Notes — All PDFs";
-  } else if (graphIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1JdNF3RmFuvEL37V7sRGOgOPhOPNRbq7V";
-    notesLabel = "📂 Open Graph Series Notes — All PDFs";
-  } 
-  else if (dpIds.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1f8_lZd2IplNMIvclw4b7FsYvl1CNRAH5";
-    notesLabel = "📂 Open Dynamic Programming Notes — All PDFs";
-  } 
+            if (genAIIds.includes(id)) {
+              notesLink = GENAI_NOTES_LINK;
+              notesLabel = "📂 Open GenAI Notes Folder — All PDFs";
+            } else if (aptitudeIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1OpXdp-roAVNNb59J8cbZ8wdtB6QO1Aiq";
+              notesLabel = "📂 Open Aptitude Notes Folder — All PDFs";
+            } else if (dsaIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/15otNT7EWQ_cMmEAJ14a1K64daZsumlRt";
+              notesLabel = "📂 Open DSA (Coding) Notes — All PDFs";
+            } else if (greedyIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1PcfqlBqlv-NjGcB7dTw_PJHv61bCXZRn";
+              notesLabel = "📂 Open Greedy Approach Notes — All PDFs";
+            } else if (graphIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1JdNF3RmFuvEL37V7sRGOgOPhOPNRbq7V";
+              notesLabel = "📂 Open Graph Series Notes — All PDFs";
+            } else if (dpIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1f8_lZd2IplNMIvclw4b7FsYvl1CNRAH5";
+              notesLabel = "📂 Open Dynamic Programming Notes — All PDFs";
+            } else if (aptipyq.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1ADp-3BK5ejEtut6niu9vGELFMn_dctXq";
+              notesLabel = "📂 Open Apti PYQ Notes — All PDFs";
+            } else if (dsaeasypyq.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1mJo2l2t1qkOQHPhwxhlXTAjzcMAY7KFm";
+              notesLabel = "📂 Open DSA-EASY PYQ Notes — All PDFs";
+            } else if (dsamediumpyq.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1kNYJ9KETKQ-K9OAFN3w3IQZjcgMaHbQj";
+              notesLabel = "📂 Open DSA-Medium PYQ Notes — All PDFs";
+            } else if (dsahardpyq.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1pY0hK3YBr53zkcO2iuIm4S5QmvPQibCy";
+              notesLabel = "📂 Open DSA-Hard PYQ Notes — All PDFs";
+            } else if ([...csFundamentalIds, ...dbmsIds].includes(id)) {
+              notesLink = CS_NOTES_LINK;
+              notesLabel = "📂 Open Core CS Notes Folder — All PDFs";
+            } else if (otherIds.includes(id)) {
+              notesLink = "https://drive.google.com/drive/folders/1zIsN2U9q2ynsLzBDwHwjjGesfDiRZb32";
+              notesLabel = "📂 All Other Stuffs — Notes + HR Questions + PYQ";
+            }
 
+            return (
+              <div className="cp-notes-section">
+                <div className="cp-notes-header">
+                  <h3>📚 Course Notes & Resources</h3>
+                </div>
+                <p className="cp-notes-desc">
+                  All lecture notes are available in our Google Drive folder.
+                </p>
+                <a href={notesLink} target="_blank" rel="noreferrer" className="cp-notes-btn">
+                  {notesLabel}
+                </a>
+              </div>
+            );
+          })()}
 
-
-   else if (aptipyq.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1ADp-3BK5ejEtut6niu9vGELFMn_dctXq";
-    notesLabel = "📂 Open Apti PYQ Notes — All PDFs";
-  } 
-   else if (dsaeasypyq.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1mJo2l2t1qkOQHPhwxhlXTAjzcMAY7KFm";
-    notesLabel = "📂 Open DSA-EASY PYQ Notes — All PDFs";
-  } 
-  
-  else if (dsamediumpyq.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1kNYJ9KETKQ-K9OAFN3w3IQZjcgMaHbQj";
-    notesLabel = "📂 Open DSA-Medium PYQ Notes — All PDFs";
-  } 
-
-   else if (dsahardpyq.includes(id)) {
-    notesLink = "https://drive.google.com/drive/folders/1pY0hK3YBr53zkcO2iuIm4S5QmvPQibCy";
-    notesLabel = "📂 Open DSA-Hard PYQ Notes — All PDFs";
-  } 
-  
-  
-  
-  
-  
-  else if ([...csFundamentalIds, ...dbmsIds].includes(id)) {
-    notesLink = CS_NOTES_LINK;
-    notesLabel = "📂 Open Core CS Notes Folder — All PDFs";
-  }
-
-  else if (otherIds.includes(id)) {
-  notesLink = "https://drive.google.com/drive/folders/1zIsN2U9q2ynsLzBDwHwjjGesfDiRZb32"; // 🔴 link paste karo
-  notesLabel = "📂 All Other Stuffs — Notes + HR Questions + PYQ";
-    }
-    
-    
-    return (
-    <div className="cp-notes-section">
-      <div className="cp-notes-header">
-        <h3>📚 Course Notes & Resources</h3>
-      </div>
-      <p className="cp-notes-desc">
-        All lecture notes are available in our Google Drive folder.
-      </p>
-      <a href={notesLink} target="_blank" rel="noreferrer" className="cp-notes-btn">
-        {notesLabel}
-      </a>
-    </div>
-  );
-})()}  
-
-
- {/* Navigation */}
+          {/* Navigation */}
           <div className="cp-nav-btns">
             <button
               className="cp-nav-btn"
@@ -484,7 +477,7 @@ function TCSCoursePage() {
               disabled={currentIndex === allLectures.length - 1}
               onClick={() => {
                 if (currentIndex < allLectures.length - 1) {
-                  toggleCompleted(currentLecture?.id);
+                  markCompleted(currentLecture?.id);
                   setCurrentLecture(allLectures[currentIndex + 1]);
                   scrollToTop();
                 }
@@ -530,14 +523,14 @@ function TCSCoursePage() {
                         className={`cp-lecture-item 
                           ${currentLecture?.id === lecture.id ? "active" : ""} 
                           ${completedLectures.includes(lecture.id) ? "done" : ""}`}
-                      onClick={() => {
-  if (lecture.notesOnly) {
-    window.open("https://drive.google.com/drive/folders/1zIsN2U9q2ynsLzBDwHwjjGesfDiRZb32", "_blank");
-    return;
-  }
-  setCurrentLecture(lecture);
-  scrollToTop();
-}}
+                        onClick={() => {
+                          if (lecture.notesOnly) {
+                            window.open("https://drive.google.com/drive/folders/1zIsN2U9q2ynsLzBDwHwjjGesfDiRZb32", "_blank");
+                            return;
+                          }
+                          setCurrentLecture(lecture);
+                          scrollToTop();
+                        }}
                       >
                         <span className="cp-lecture-icon">
                           {completedLectures.includes(lecture.id)

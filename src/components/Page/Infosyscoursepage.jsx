@@ -223,6 +223,16 @@ const getNotesInfo = (lecture) => {
   return { link: CS_NOTES_LINK, label: "📂 Open Core CS Notes Folder — All PDFs" };
 };
 
+// Read saved progress from this browser
+const loadProgress = (key) => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
+
 function InfosysCoursePage() {
   const { courseTitle } = useParams();
   const navigate = useNavigate();
@@ -233,6 +243,8 @@ function InfosysCoursePage() {
   const [activeSection, setActiveSection] = useState(0);
 
   const contentRef = useRef(null);
+  // Storage key is separate for every user and course
+  const progressKeyRef = useRef(null);
 
   const decodedTitle = decodeURIComponent(courseTitle);
   const course = courseData[decodedTitle];
@@ -257,6 +269,8 @@ function InfosysCoursePage() {
         const purchased = data.user.purchasedCourses?.some((c) => c.title === decodedTitle);
         if (purchased && course) {
           setHasAccess(true);
+          progressKeyRef.current = `progress_${data.user._id || data.user.email}_${decodedTitle}`;
+          setCompletedLectures(loadProgress(progressKeyRef.current));
           setCurrentLecture(course.sections[0].lectures[0]);
         } else {
           navigate("/courses");
@@ -278,9 +292,16 @@ function InfosysCoursePage() {
   };
 
   const toggleCompleted = (lectureId) => {
-    setCompletedLectures((prev) =>
-      prev.includes(lectureId) ? prev.filter((id) => id !== lectureId) : [...prev, lectureId]
-    );
+    const updated = completedLectures.includes(lectureId)
+      ? completedLectures.filter((id) => id !== lectureId)
+      : [...completedLectures, lectureId];
+
+    setCompletedLectures(updated);
+    try {
+      localStorage.setItem(progressKeyRef.current, JSON.stringify(updated));
+    } catch (err) {
+      console.error("Could not save progress:", err);
+    }
   };
 
   const getVideoId = (videoId) => {

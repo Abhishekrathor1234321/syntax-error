@@ -78,6 +78,16 @@ const courseData = {
   }
 };
 
+// Read saved progress from this browser
+const loadProgress = (key) => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
+
 function AptitudeCoursePage() {
   const { courseTitle } = useParams();
   const navigate = useNavigate();
@@ -89,6 +99,8 @@ function AptitudeCoursePage() {
 
   // ✅ Ref for content div scroll
   const contentRef = useRef(null);
+  // Storage key is separate for every user and course
+  const progressKeyRef = useRef(null);
 
   const decodedTitle = decodeURIComponent(courseTitle);
   const course = courseData[decodedTitle];
@@ -108,6 +120,8 @@ function AptitudeCoursePage() {
           );
           if (purchased) {
             setHasAccess(true);
+            progressKeyRef.current = `progress_${data.user._id || data.user.email}_${decodedTitle}`;
+            setCompletedLectures(loadProgress(progressKeyRef.current));
             if (course?.sections?.[0]?.lectures?.[0]) {
               setCurrentLecture(course.sections[0].lectures[0]);
             }
@@ -131,12 +145,29 @@ function AptitudeCoursePage() {
     contentRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Update the list and save it
+  const saveProgress = (updated) => {
+    setCompletedLectures(updated);
+    try {
+      localStorage.setItem(progressKeyRef.current, JSON.stringify(updated));
+    } catch (err) {
+      console.error("Could not save progress:", err);
+    }
+  };
+
   const toggleCompleted = (lectureId) => {
-    setCompletedLectures(prev =>
-      prev.includes(lectureId)
-        ? prev.filter(id => id !== lectureId)
-        : [...prev, lectureId]
+    saveProgress(
+      completedLectures.includes(lectureId)
+        ? completedLectures.filter(id => id !== lectureId)
+        : [...completedLectures, lectureId]
     );
+  };
+
+  // Used by "Next": marks complete, never unmarks
+  const markCompleted = (lectureId) => {
+    if (!completedLectures.includes(lectureId)) {
+      saveProgress([...completedLectures, lectureId]);
+    }
   };
 
   const getVideoId = (videoId) => {
@@ -251,7 +282,7 @@ function AptitudeCoursePage() {
               disabled={currentIndex === allLectures.length - 1}
               onClick={() => {
                 if (currentIndex < allLectures.length - 1) {
-                  toggleCompleted(currentLecture?.id);
+                  markCompleted(currentLecture?.id);
                   setCurrentLecture(allLectures[currentIndex + 1]);
                   scrollToTop(); // ✅
                 }
