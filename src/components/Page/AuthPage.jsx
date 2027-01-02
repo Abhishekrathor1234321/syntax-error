@@ -75,7 +75,7 @@ function AuthPage() {
   // (dono — popup aur redirect — isi ek function ko use karenge, taaki code duplicate na ho)
   const completeGoogleLogin = async (user) => {
     try {
-      const res = await fetch("http://localhost:8081/auth/google-login", {
+     const res = await fetch("https://syntax-error-1xds.vercel.app/auth/google-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
        body: JSON.stringify({ idToken: await user.getIdToken(), ref: refCode })
