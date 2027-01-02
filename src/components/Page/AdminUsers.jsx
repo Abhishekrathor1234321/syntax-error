@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8081/members"; // use the live URL before push
+const API = "https://syntax-error-1xds.vercel.app/members"; // use the live URL before push
 const field = { padding: 8, borderRadius: 6, background: "#0f172a", color: "white", border: "1px solid #334155", marginRight: 8 };
 const time = (m) => (m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`);
 

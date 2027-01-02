@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8081/profile-details"; // use the live URL before push
+const API = "https://syntax-error-1xds.vercel.app/profile-details"; // use the live URL before push
 const KEYS = ["name", "year", "batch", "branch", "college", "phone", "city", "interests"];
 
 export default function MiniProfileRing({ letter }) {

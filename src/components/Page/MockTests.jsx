@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./MockTests.css";
 
-const API = "http://localhost:8081/mock"; // use the live URL before push
+const API = "https://syntax-error-1xds.vercel.app/mock"; // use the live URL before push
 
 export default function MockTests() {
   const { id } = useParams();

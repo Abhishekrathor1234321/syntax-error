@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8081/referral/admin"; // use the live URL before push
+const API = "https://syntax-error-1xds.vercel.app/referral/admin"; // use the live URL before push
 
 const COURSES = [
   "The Complete TCS NQT Course 2026",

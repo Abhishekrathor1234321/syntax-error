@@ -105,6 +105,12 @@ const CoursePageSwitcher = () => {
   return <AptitudeCoursePage />;
 };
 
+// Sends old links to the new URL and keeps ?ref= codes
+function OldLink({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={to + search + hash} replace />;
+}
+
 function App() {
   const navigate = useNavigate();
   useEffect(() => { trackVisitor(); }, []);
@@ -132,7 +138,7 @@ useEffect(() => {
   const timer = setInterval(() => {
     const token = localStorage.getItem("token");
     if (!token || document.hidden || Date.now() - lastAction > 300000) return;
-    fetch("http://localhost:8081/members/ping", {
+   fetch("https://syntax-error-1xds.vercel.app/members/ping", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ page })
@@ -186,6 +192,9 @@ useEffect(() => {
 
 </Route>
 
+
+<Route path="/course-detail/tcs2026" element={<OldLink to="/course-detail/tcs" />} />
+<Route path="/course-detail/infosys-2026" element={<OldLink to="/course-detail/infosys" />} />
 
 
 
@@ -247,7 +256,7 @@ useEffect(() => {
 
         <Route path="/course-detail/dsa" element={<DSACourseDetail />} />
         <Route path="/course-detail/aptitude" element={<AptitudeCourseDetail />} />
-        <Route path="/course-detail/tcs2026" element={<TCSCourseDetail />} />
+       <Route path="/course-detail/tcs" element={<TCSCourseDetail />} />
         {/* <Route path="/course-detail/tcs-pyq-2026" element={<TCSPYQCourseDetail />} /> */}
 
         {/* ✅ NEW — Data Analytics & CS Fundamentals + GenAI course detail pages */}
@@ -287,7 +296,7 @@ useEffect(() => {
        {/* ✅ Infosys Complete Course */}
 <Route path="/infosys-course/:courseTitle" element={<PrivateRoute><InfosysCoursePage /></PrivateRoute>} />
 
-<Route path="/course-detail/infosys-2026" element={<InfosysCourseDetail />} />
+<Route path="/course-detail/infosys" element={<InfosysCourseDetail />} />
       </Routes>
       <Footer />
     </div>

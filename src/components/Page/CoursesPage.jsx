@@ -19,7 +19,7 @@ const courses = [
     tags: ["DSA","Aptitude","CS Fundamental","GenAI","InterviewQuestion","HR Question" ],
     badge: "⚡ Most Popular", 
     btnLabel: "Enroll Now",
-    detailLink: "/course-detail/tcs2026",
+    detailLink: "/course-detail/tcs",
     useRazorpay: true  
   },
 
@@ -36,7 +36,7 @@ const courses = [
   tags: ["DSA", "Aptitude", "CS Fundamental", "GenAI", "InterviewQuestion", "HR Question"],
   badge: "🔥 New",
   btnLabel: "Enroll Now",
-  detailLink: "/course-detail/infosys-2026",
+  detailLink: "/course-detail/infosys",
   useRazorpay: true,
 },
  

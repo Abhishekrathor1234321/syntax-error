@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import HowReferralWorks from "./HowReferralWorks";
 
-const API = "http://localhost:8081/referral"; // use the live URL before push
+const API = "https://syntax-error-1xds.vercel.app/referral"; // use the live URL before push
 
 // Set ready: false to show "Coming Soon" for a course
 const COURSES = [

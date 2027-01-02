@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8081/referral"; // push se pehle live URL karna
+const API = "https://syntax-error-1xds.vercel.app/referral"; // push se pehle live URL karna
 
 export const getAff = () => {
   try {
