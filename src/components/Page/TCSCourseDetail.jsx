@@ -285,7 +285,7 @@ setTimeout(() => clearInterval(pollInterval), 30000);
   const faqs = [
     {
       q: "Who is this course for?",
-      a: "Anyone preparing for TCS NQT, TCS Digital, TCS Prime, or any mass-recruiter placement drive in 2026-27.",
+      a: "Anyone preparing for TCS NQT, TCS Digital, TCS Prime, or any mass-recruiter placement drive in 2027-28.",
     },
     {
       q: "What programming languages are supported?",
@@ -362,7 +362,7 @@ const formattedOfferTime =
               <br />
               <span className="tcs-title-accent">Placement Course</span>
               <br />
-              <span className="tcs-title-year">2026–27</span>
+              <span className="tcs-title-year">2027-28</span>
             </h1>
 
             <p className="cd-subtitle">

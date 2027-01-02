@@ -184,7 +184,7 @@ const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
   const faqs = [
     {
       q: "Who is this course for?",
-      a: "Any student preparing for Infosys hiring (System Engineer, Digital Specialist Engineer or Specialist Programmer) in 2026-27. It starts from the basics, so beginners can follow along too.",
+      a: "Any student preparing for Infosys hiring (System Engineer, Digital Specialist Engineer or Specialist Programmer) in 2027-28. It starts from the basics, so beginners can follow along too.",
     },
     {
       q: "What does the course cover?",
@@ -259,7 +259,7 @@ const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
               <br />
               <span className="tcs-title-accent">Infosys Course</span>
               <br />
-              <span className="tcs-title-year">2026-27</span>
+              <span className="tcs-title-year">2027-28</span>
             </h1>
 
             <p className="cd-subtitle">
