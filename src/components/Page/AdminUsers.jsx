@@ -4,13 +4,14 @@ const API = "https://syntax-error-1xds.vercel.app/members"; // use the live URL 
 const field = { padding: 8, borderRadius: 6, background: "#0f172a", color: "white", border: "1px solid #334155", marginRight: 8 };
 const time = (m) => (m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`);
 
-const [status, setStatus] = useState("");
+
 export default function AdminUsers() {
   const [data, setData] = useState({ users: [], total: 0 });
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("time");
   const [period, setPeriod] = useState("current");
   const [page, setPage] = useState(1);
+  const [status, setStatus] = useState("");
   const [profile, setProfile] = useState(null);
 
   const get = (path) =>
