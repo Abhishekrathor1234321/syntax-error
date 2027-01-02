@@ -4,6 +4,7 @@ const API = "https://syntax-error-1xds.vercel.app/members"; // use the live URL 
 const field = { padding: 8, borderRadius: 6, background: "#0f172a", color: "white", border: "1px solid #334155", marginRight: 8 };
 const time = (m) => (m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`);
 
+const [status, setStatus] = useState("");
 export default function AdminUsers() {
   const [data, setData] = useState({ users: [], total: 0 });
   const [search, setSearch] = useState("");
@@ -17,11 +18,23 @@ export default function AdminUsers() {
       .then((r) => r.json())
       .catch(() => ({}));
 
-  useEffect(() => {
-    setProfile(null);
-    get(`?period=${period}&sort=${sort}&page=${page}&search=${encodeURIComponent(search)}`)
-      .then((d) => d.success && setData(d));
-  }, [search, sort, period, page]);
+ useEffect(() => {
+  let cancelled = false;
+  setProfile(null);
+  setStatus("Loading...");
+  get(`?period=${period}&sort=${sort}&page=${page}&search=${encodeURIComponent(search)}`)
+    .then((d) => {
+      if (cancelled) return;
+      if (d.success) {
+        setData(d);
+        setStatus("");
+      } else {
+        setData({ users: [], total: 0 });
+        setStatus(d.message || "Could not load users");
+      }
+    });
+  return () => { cancelled = true; };
+}, [search, sort, period, page]);
 
   const open = async (row) => {
     const d = await get(`/${row._id}?period=${period}`);
@@ -33,6 +46,8 @@ export default function AdminUsers() {
   return (
     <div style={{ background: "#1e293b", borderRadius: 12, padding: 24, color: "white", overflowX: "auto" }}>
       <h2>👥 Users ({data.total})</h2>
+
+      {status && <p>{status}</p>}
       <input style={field} placeholder="Search by name or email" value={search} onChange={change(setSearch)} />
       <select style={field} value={period} onChange={change(setPeriod)}>
         <option value="current">This month</option>
